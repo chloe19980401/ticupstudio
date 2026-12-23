@@ -1,0 +1,294 @@
+<!doctype html><html lang=en-US><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><meta name="ticup-live" content="1"><title>Titanium Cup Blind Box | TiCup Studio</title>
+<style>
+body{margin:auto;width:94%;max-width:1360px;background:#faf6ff;color:#281649;font:16px/1.5 ui-rounded,"Arial Rounded MT Bold",sans-serif;text-align:center}
+header,header div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+header{padding:18px 2%;font-size:20px}
+small{font-size:13px;background:#ffdeed;border-radius:50px;padding:6px 14px}
+section{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(26px,4vw,60px);background:radial-gradient(ellipse at 50% 65%,#fff6ff,transparent 72%),linear-gradient(#bb9fe7,#efdcff 58%,#fbeaff 82%,#ccb2f0);padding:5% 2% 1%}
+h1{font-size:clamp(42px,7.7vw,112px);line-height:.92;margin:0;letter-spacing:-.055em;font-weight:1000;-webkit-text-stroke:.023em;text-shadow:0 .04em #a783d2,0 .08em .15em #673c8938;transform:rotate(-2deg)}
+em{display:block;font-style:normal;color:#952e74;text-shadow:0 .04em #f5a9d9}
+article{display:flex;margin-top:1%;mix-blend-mode:multiply}
+article img{width:50%;display:block}
+i{position:absolute;border-radius:50%;width:8%;aspect-ratio:1;left:7%;top:12%;background:radial-gradient(circle at 35% 25%,#ffe1f5,#ef84bf 48%,#9e418f);filter:url(#fuzz);z-index:-1}
+i:nth-of-type(2){width:4%;left:81%;top:29%;background:radial-gradient(circle at 35% 25%,#fff4db,#ffa152 55%,#e44c66)}
+i:nth-of-type(3){left:91%;top:-6%;width:13%;background:radial-gradient(circle at 35% 45%,#efd9ff,#9965cb 55%,#563785)}
+i:nth-of-type(4){left:21%;top:32%;width:3%}
+p{max-width:52ch;margin:10px auto 28px}h2{margin:26px 0 0;font-size:24px}footer{font-size:13px;color:#69577f;margin-bottom:26px}
+@media(max-width:720px){article{display:block;margin-top:5%}article img{width:100%}section{padding-top:10%}h1{font-size:11vw}i{left:4%;top:16%}i:nth-of-type(2){top:17%;left:87%}i:nth-of-type(3){top:-2%}i:nth-of-type(4){top:2%}header{font-size:16px}small{font-size:11px}}
+
+section{padding-top:3.5%}
+h1{font-size:clamp(39px,6.6vw,94px)}
+.offer{display:flex;align-items:center;justify-content:center;gap:1em;margin:2.6% auto 0;font-weight:800;font-size:clamp(14px,2vw,28px)}
+.offer span{display:block;font-size:.62em;letter-spacing:.03em}
+.offer div{padding:.32em 1em;border-radius:2em;background:#fff9ffdb;box-shadow:0 4px 0 #ad84d44d}
+.offer div:first-child{background:#67265e;color:white}
+.box{position:absolute;width:14%;right:10%;top:8%;transform:rotate(9deg);filter:drop-shadow(0 6px 5px #703a8533)}
+i:nth-of-type(2){left:13%;top:35%}
+main{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 2%;margin:24px auto}
+figure{margin:0}figure img{display:block;width:100%;border-radius:7%}
+figcaption{font-weight:800;font-size:clamp(18px,2vw,28px);padding:10px}
+figcaption b{color:#983875;font-size:.7em;margin-right:10px}
+@media(max-width:720px){section{padding-top:10%}h1{font-size:10vw}.offer{margin-top:7%;gap:6px}.offer span{font-size:11px}.box{right:3%;top:12%;width:16%}main{grid-template-columns:1fr;gap:12px}i:nth-of-type(2){display:none}}
+
+.slogan{margin:4% 0;font-size:clamp(28px,4.4vw,65px);line-height:1.04;letter-spacing:-.05em;transform:perspective(7em) rotateX(21deg);font-weight:1000;color:#482482;text-shadow:0 .04em #e0c6f5}
+.slogan span{color:#ac3477}
+main{grid-template-columns:2.09fr repeat(3,1fr) 2.09fr;gap:clamp(8px,1vw,16px)}
+figure{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1;cursor:zoom-in}
+figure:first-child,figure:last-child{grid-row:1/3;aspect-ratio:auto}
+figure:last-child{grid-column:5}
+figure img{height:100%;object-fit:cover;border-radius:0;position:absolute;inset:0}
+figcaption{position:absolute;bottom:0;left:0;right:0;text-align:left;color:white;padding:22% 7% 6%;background:linear-gradient(transparent,#1f103cdb);font-size:clamp(13px,1.2vw,19px);line-height:1.1}
+figcaption b{color:#ffdaed;display:block;margin-bottom:4px}
+dialog{padding:0;border:0;background:transparent;overflow:visible}dialog img{display:block;width:min(90vw,85vh);border-radius:20px}dialog::backdrop{background:#16092cd9}dialog button.exit,#gallery button{position:absolute;right:10px;top:10px;border:none;border-radius:50%;width:36px;height:36px;font-size:24px;cursor:pointer}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr}figure:first-child,figure:last-child{grid-area:auto;aspect-ratio:1}.slogan span{display:block}.slogan{margin:34px 0;font-size:min(7.6vw,44px)}}
+
+.rules{background:linear-gradient(115deg,#e6d6ff,#ffe5dc,#c9efe8);padding:1.6%;border-radius:28px;margin:20px 0}
+.rules ol{display:flex;list-style:none;margin:0;padding:20px 0;background:#ffffffad;border-radius:20px}
+.rules li{flex:1;text-align:left;padding:0 2%;display:flex;align-items:center;gap:14px;font-size:14px}
+.rules li+li{border-left:1px solid #634a7826}
+.rules strong{display:block;font-size:17px;margin-bottom:3px}
+.rules svg{flex:none;width:28px;padding:12px;background:#eadcff;border-radius:50%;stroke:#54375c;stroke-width:1.5;fill:none;stroke-linejoin:round}
+.rules li:nth-child(2) svg{background:#ffe4ce}.rules li:last-child svg{background:#d2f5eb}
+@media(max-width:900px){.rules ol{display:block;padding:0 12px}.rules li{padding:14px 0}.rules li+li{border:0;border-top:1px solid #634a7826}}
+.straw{display:block;font-size:12px;font-weight:600;margin-top:4px}dialog .straw{position:absolute;bottom:5%;left:5%;background:#35204beb;color:white;border-radius:24px;padding:8px 15px;font-size:16px}
+
+.buy{background:linear-gradient(115deg,#e6d6ff,#ffe6ef,#ffe8cd);border-radius:30px;padding:32px 5%;margin:30px 0 20px}
+.buy h2{margin:0;font-size:clamp(26px,3vw,42px);letter-spacing:-.04em}
+.buy p{margin:8px auto 18px}
+.buy summary{list-style:none;cursor:pointer;width:fit-content;margin:auto;background:#472064;color:white;border-radius:48px;padding:13px 28px;font-weight:800;box-shadow:0 4px #c6a6de}
+.buy summary::-webkit-details-marker{display:none}
+.buy summary:after{content:" ＋"}
+.buy details[open] summary:after{content:" −"}
+.buy ol{max-width:54ch;text-align:left;margin:24px auto 0;background:#ffffffba;border-radius:20px;padding:16px 20px 16px 42px}
+.buy li+li{margin-top:8px}
+.buy li::marker{color:#94275f;font-weight:bold}
+.buy .status{margin:16px auto 0;font-size:14px;color:#682655}
+
+#signup button{position:static;width:auto;height:auto;cursor:pointer;background:#482267;color:white;border:none;font:800 16px ui-rounded,sans-serif;padding:14px 28px;border-radius:40px;box-shadow:0 4px #ba99d3}
+#signup button:hover{background:#813d83}
+#signup button:disabled{cursor:default;background:#715c82}
+.buy summary{background:transparent;color:#54255d;box-shadow:none;padding:10px;font-size:14px;text-decoration:underline}
+header a{color:#65255e;background:#ffdeed;border-radius:24px;text-decoration:none;font-size:clamp(11px,2vw,14px);padding:7px 12px}
+
+#signup{display:flex;flex-wrap:wrap;gap:10px;max-width:490px;margin:auto}
+#signup input{border:1px solid #d2b6e6;border-radius:32px;font:inherit;min-width:0;padding:12px 18px;flex:1 1 210px}
+#signup button{flex:1 0 auto}
+@media(max-width:370px){header div{font-size:14px;gap:3px}header a{padding:6px}}
+
+.box{border:0;background:none;padding:0;cursor:pointer}
+.box svg{display:block}
+article{display:grid;grid-template-columns:repeat(8,1fr);position:relative;isolation:isolate;mix-blend-mode:normal}
+article img{width:100%;grid-column:span 4;pointer-events:none}
+article button{position:absolute;inset:0 auto 0 calc(var(--n)*12.5%);width:12.5%;border:0;background:none;cursor:pointer;color:transparent;font-size:0;padding:0}
+article button:nth-of-type(1){--n:0}article button:nth-of-type(2){--n:1}article button:nth-of-type(3){--n:2}article button:nth-of-type(4){--n:3}
+article button:nth-of-type(5){--n:4}article button:nth-of-type(6){--n:5}article button:nth-of-type(7){--n:6}article button:nth-of-type(8){--n:7}
+article button:before{content:"";position:absolute;inset:4% 0 6%;border-radius:40%;transition:box-shadow .25s}
+article button.lit:before{box-shadow:0 0 24px #fff7c4,inset 0 0 14px #fff9de80}
+article button:after{content:attr(aria-label);position:absolute;left:50%;top:0;transform:translate(-50%,20%);opacity:0;color:white;background:#522462;font:bold clamp(11px,1.15vw,16px) ui-rounded,sans-serif;white-space:nowrap;padding:6px 10px;border-radius:24px;transition:.2s;box-shadow:0 4px 12px #55216628}
+article button.lit:after{opacity:1;transform:translate(-50%,-25%)}
+article button:first-of-type:after{left:0;translate:50%}
+article button:last-of-type:after{left:100%;translate:-50%}
+article{mix-blend-mode:multiply}
+article button:after{color:white}
+@media(max-width:720px){article{grid-template-columns:repeat(4,1fr)}article button{width:25%;height:50%;left:calc(var(--n)*25%)}article button:nth-of-type(n+5){top:50%;left:calc((var(--n) - 4)*25%)}article button:nth-of-type(5):after{left:0;translate:50%}article button:nth-of-type(4):after{left:100%;translate:-50%}}
+@media(prefers-reduced-motion:reduce){article button:after,article button:before{transition:none}}
+header .notify-link{font-size:14px;color:#763264;gap:14px;letter-spacing:0}
+header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 16px;min-height:42px;background:#f1e6ff;color:#64358a;border:1px solid #c2a0df;border-radius:24px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s}
+
+.notify-link a:hover{background:#e6d4ff}
+.notify-link a:active{background:#d8bff7}
+@media(max-width:540px){.notify-link>span{display:none}header .notify-link a{padding:0 13px}header{padding:12px 1%}}
+
+.policies{margin:24px auto;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.policies button,#policy button:not(.exit),#adNotice button,.inline-policy{font:600 14px/1.4 ui-rounded,sans-serif;cursor:pointer;padding:10px;color:#55256f;border:0;border-radius:18px;background:#f1e6ff}
+.buy .inline-policy{background:none;box-shadow:none;text-decoration:underline;text-underline-offset:2px;padding:0;font-size:13px;white-space:nowrap;color:#65377d}
+.buy .inline-policy:hover{color:#982e70}
+#policy{background:#fffbff;color:#372449;width:min(86vw,580px);max-height:76dvh;overflow:auto;text-align:left;padding:20px;box-sizing:border-box;border-radius:22px}
+#policy h2{margin:0 36px 15px 0}#policy p{margin:12px 0}
+#policy a{color:#64297b;overflow-wrap:anywhere}
+#adNotice{position:sticky;bottom:10px;background:white;box-shadow:0 2px 20px #41226d25;border-radius:22px;padding:12px;font-size:14px;z-index:5}
+#adNotice button{margin:4px}
+
+.material{background:linear-gradient(125deg,#ffe7d6,#fff6ee 43%,#f0e5ff);display:grid;grid-template-columns:39% 1fr;align-items:center;text-align:left;border-radius:32px;overflow:hidden;margin:32px 0}
+.material img{width:100%;height:100%;object-fit:cover;min-height:0;display:block}
+.material>div{padding:6% 8%}
+.material h2{font-size:clamp(32px,4.4vw,65px);line-height:1.08;letter-spacing:-.055em;margin:0 0 18px;color:#442369}
+.material h2 span{color:#a33470}
+.material dl{margin:0}
+.material dt{display:flex;align-items:center;gap:10px;font-size:clamp(17px,1.65vw,24px);font-weight:800;margin-top:16px}
+.material svg{width:26px;height:26px;padding:7px;flex:none;border-radius:50%;background:#fff9ff;stroke:#8e3a75;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.material dd{margin:0 0 0 50px;font-size:clamp(15px,1.25vw,18px);color:#523c66;max-width:46ch}
+@media(max-width:760px){.material{display:block;border-radius:24px}.material img{height:auto}.material>div{padding:24px 6% 30px}.material dd{margin:3px 0 0 50px}.material h2{font-size:clamp(28px,8vw,40px)}}
+#emailRequest{display:inline-block;text-decoration:none;border-radius:30px;background:#542672;color:white;font-weight:700;padding:12px 24px}</style>
+<header><div><img width=32 src="mark.svg" alt="">TiCup Studio</div><div class="notify-link"><span>100 boxes</span><a href="#notify">Notify Me <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#fffaff"/><path d="M3 6l9 7 9-7"/><path d="M12 17C10 15.5 6.8 13.3 6.8 10.9C6.8 8 10.3 7.2 12 9.5C13.7 7.2 17.2 8 17.2 10.9C17.2 13.3 14 15.5 12 17Z" fill="#e9518d" stroke="#fffaff" stroke-width="1"/></svg></a></div></header>
+<section>
+<svg width="0" height="0" style="position:absolute"><filter id="fuzz" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".42" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<i></i><i></i><i></i><i></i>
+<h1>Titanium Cup <em>Blind Box</em></h1>
+<button class="box" aria-label="Wiggle the mystery box"><svg viewBox="0 0 160 160" aria-hidden="true">
+<defs><linearGradient id="pink" x2=".3" y2="1"><stop stop-color="#fff0fa"/><stop offset="1" stop-color="#ff79b0"/></linearGradient></defs>
+<path fill="#884b9d" d="M20 72L60 53 144 65 106 88Z"/>
+<path fill="#ca5399" d="M106 85L144 65V129L106 151Z"/>
+<path fill="url(#pink)" d="M20 72L106 85V151L20 137Z"/>
+<g transform="translate(4 29)"><path fill="#fff0fb" d="M12 23L50 9 140 21 101 36Z"/><path fill="url(#pink)" d="M12 23L101 36V56L12 43Z"/><path fill="#ca5399" d="M101 36L140 21V41L101 56Z"/></g>
+<text x="61" y="132" font-size="61" font-weight="1000" text-anchor="middle" fill="#67265e">?</text>
+<path fill="#fff5ae" d="M75 40Q78 61 96 62Q78 65 75 83Q72 65 54 62Q72 60 75 40M125 32L129 44 140 47 129 50 125 62 121 50 110 47 121 44Z"/></svg></button>
+<div class="offer"><div>$79.99 USD<span>Tax included</span></div><div>99%+ Titanium<span>Cup body</span></div></div>
+<article id="collection"><img fetchpriority="high" src="TC-soft1.jpg" alt="Leopard hearts, beach stickers, cream cat sleeve and purple hearts"><img fetchpriority="high" src="TC-soft2.jpg" alt="Blue blossoms, happy pink cloud, golden sparkle and silver stars"></article>
+</section>
+<div class="rules" aria-label="How it works"><ol>
+<li><svg viewBox="0 0 32 32"><path d="M3 9L16 3 29 9V23L16 29 3 23ZM3 9L16 15 29 9M16 15V29M10 6L23 12V18"/></svg><div><strong>One box, one cup</strong>Each box contains one surprise cup from the eight designs.</div></li>
+<li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M9 16H23"/></svg><div><strong>Skip one if you like</strong>Keep all eight in the draw or rule out one design.</div></li>
+<li><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6"/><path d="M9 9h3m8 0h3M9 23h3m8 0h3M14 16h4" stroke-width="3"/></svg><div><strong>Equal odds</strong>Each design has a 1 in 8 chance, or 1 in 7 if you skip one.</div></li>
+</ol></div>
+<h2 class="slogan">One little box. <span>Eight big adventures.</span></h2><main><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story0.jpg" alt="Leopard hearts tumbler with Titi — Cocoa Crush"><figcaption><b>01</b>Cocoa Crush</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story1.jpg" alt="Beach stickers tumbler with Titi — Ocean Postcard"><figcaption><b>02</b>Ocean Postcard</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story2.jpg" alt="Cream cat sleeve tumbler with Titi — Vanilla Purr"><figcaption><b>03</b>Vanilla Purr</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story3.jpg" alt="Purple hearts tumbler with Titi — Velvet Valentine"><figcaption><b>04</b>Velvet Valentine</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story4.jpg" alt="Blue blossoms tumbler with Titi — Petal Tide"><figcaption><b>05</b>Petal Tide</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story5.jpg" alt="Pink cloud tumbler with Titi — Bubblegum Cloud"><figcaption><b>06</b>Bubblegum Cloud</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story6.jpg" alt="Golden sparkle tumbler with a titanium straw and Titi — Honey Frost"><figcaption><b>07</b>Honey Frost<span class="straw">Titanium straw</span></figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="TC-story7.jpg" alt="Silver stars tumbler with Titi — Silver Wish"><figcaption><b>08</b>Silver Wish</figcaption></figure></main>
+<div class="material" role="region" aria-labelledby="why-ti">
+<img loading="lazy" src="TC-titi.jpg" alt="Titi warming up with a little titanium mug">
+<div><h2 id="why-ti">Why <span>Titanium?</span></h2>
+<dl>
+<dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 16 8M6 18C3 7 12 3 21 3Q21 9 17 13L13 14H16Q12 19 6 18Z"/></svg>Light in your bag</dt>
+<dd>Titanium weighs less than the same volume of steel, helping keep the cup body light.</dd>
+<dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6Q21 18 12 22Q3 18 3 6ZM8 12l3 3 5-6"/></svg>Strength without the bulk</dt>
+<dd>Titanium’s high strength for its weight makes it a good fit for everyday carry.</dd>
+<dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q4 11 5 15a7 7 0 0 0 14 0Q20 11 12 2ZM9 15q0 2 3 3"/></svg>Naturally corrosion-resistant</dt>
+<dd>Titanium resists corrosion through everyday refills and rinses.</dd>
+</dl></div></div>
+<aside id="notify" class="buy" aria-labelledby="buy-title">
+<h2 id="buy-title">First drop: just 100 boxes</h2>
+<p><strong>$79.99 USD per box · Tax included</strong><br>Ships 15 days after you order. Allow another 7–10 days for U.S. delivery.<br><strong>All blind box sales are final.</strong> <button class="inline-policy" data-doc="shipping">Shipping &amp; Returns</button></p>
+<p>Want a launch reminder? Send us an email to join the list. A reminder doesn’t reserve a box.</p>
+<a id="emailRequest" href="mailto:hello@ticupstudio.com?subject=TiCup%20launch%20reminder&amp;body=Please%20notify%20me%20when%20the%20TiCup%20Blind%20Box%20goes%20on%20sale.">Email me at launch ↗</a>
+<p style="font-size:14px">Send the message in your email app to finish. Or email hello@ticupstudio.com with “Launch reminder”. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p><details><summary>Order details</summary>
+<ol><li>When sales open, select a TiCup Blind Box.</li>
+<li>Keep all eight designs or skip one before checkout.</li>
+<li>Enter your shipping address and complete payment. Expect delivery about 22–25 days after you order, including 7–10 days in transit.</li></ol>
+</details>
+
+</aside><nav class="policies" aria-label="Policies">
+<button data-doc="privacy">Privacy Policy</button>
+<button data-doc="choices">Cookie &amp; Ad Choices</button>
+<button data-doc="terms">Terms &amp; Blind Box Rules</button>
+<button data-doc="shipping">Shipping &amp; Returns</button>
+<button data-doc="mail">Email Policy</button>
+</nav>
+<dialog id="policy" aria-labelledby="policyTitle">
+<button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
+<div id="privacy" hidden>
+<p>TiCup Studio uses your email address and message to handle your request for a launch alert via Alibaba Mail. Please send only your request. We remove your address from the reminder list if you opt out or within 30 days after launch. GitHub Pages receives your IP address and browser details to serve this website.</p>
+<p>With your permission, Meta receives browser and ad identifiers, page URLs, network information, page and design views, and reminder button clicks for ad measurement and personalization. We do not send your email or message to Meta. We do not sell your address. Ad measurement may count as sharing under some state laws. Providers may process data outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p><p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
+<button data-doc="choices">Your privacy choices · Do not sell or share</button>
+</div>
+<div id="choices" hidden>
+<p>We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and reminder clicks. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
+<p>You can refuse or change your choice without losing access. Turning tracking off stops future site events, but cannot recall events already shared. Global Privacy Control overrides approval.</p>
+<p id="currentChoice"></p><button data-consent="no">Decline</button> <button data-consent="yes">Allow measurement</button>
+</div>
+<div id="terms" hidden>
+<p>This site previews the first US release of 100 boxes. Joining the list is free. It does not place an order, reserve inventory or guarantee availability.</p>
+<p>The planned price is $79.99 USD per box, tax included. Each box contains one cup. Keep all eight designs for a 1 in 8 chance of each, or exclude one for a 1 in 7 chance of each remaining design. Browsing a design does not select it. No payment or draw happens on this site.</p>
+<p>These rules apply to the preview. Check final availability, specifications, charges and sale terms before placing a future order. Nothing here limits rights provided by applicable law.</p>
+</div>
+<div id="shipping" hidden>
+<p><strong>All blind box sales are final.</strong> We do not accept returns, exchanges or refunds for a change of mind or because you prefer a different design. This applies even if the box is unopened.</p>
+<p><strong>Shipping.</strong> We’re currently accepting email signups only. Once sales open, we plan to ship 15 days after you order. U.S. transit takes an estimated 7–10 days after dispatch, for a total of about 22–25 days from order to delivery. Shipping charges will be shown before purchase.</p>
+<p>If we cannot ship on time, we’ll offer a revised shipping date and the option to cancel for a refund.</p>
+<p><strong>Problems with your order?</strong> If your cup arrives damaged or defective, your order is missing, or you receive a design you excluded, email us with your order number. The final-sale policy does not limit your rights under applicable law.</p>
+</div>
+<div id="mail" hidden>
+<p>Sending an email request signs you up for one promotional launch reminder. Opening your email app alone does not subscribe you. To opt out, send “Unsubscribe” to hello@ticupstudio.com from the same address. No account or fee is required.</p></div>
+<p>TiCup Studio · 98 Cuttermill Road, Suite 466 S, Great Neck, NY 11021, USA · <a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a></p>
+</dialog>
+<div id="adNotice" hidden>May we use Meta cookies to measure ads? You can sign up either way.
+<button data-doc="choices">Details</button><button data-consent="no">Decline</button><button data-consent="yes">Allow</button></div>
+<dialog id="gallery"><img alt=""><button aria-label="Close">×</button></dialog>
+<script>
+const modal=document.querySelector('#gallery')
+for(const card of document.querySelectorAll('figure')){
+card.tabIndex=0
+card.setAttribute('role','button')
+card.onclick=()=>{modal.firstChild.src=card.firstChild.src;modal.firstChild.alt=card.firstChild.alt;modal.querySelector('.straw')?.remove()
+const note=card.querySelector('.straw')
+if(note)modal.append(note.cloneNode(true))
+modal.showModal()}
+card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}
+}
+modal.onclick=()=>modal.close()
+const lineup=document.querySelector('article'),box=document.querySelector('.box')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function wiggle(){
+ if(!reduced.matches)box.animate(['rotate(9deg)','rotate(-7deg) scale(1.08)','rotate(16deg)','rotate(4deg)','rotate(9deg)'],{duration:490})
+}
+box.onclick=wiggle
+box.onpointerenter=e=>{if(e.pointerType==='mouse')wiggle()}
+let active
+function showCup(b){
+ active?.classList.remove('lit')
+ active=b
+ b?.classList.add('lit')
+}
+document.querySelectorAll('figcaption').forEach((caption,n)=>{
+ const b=document.createElement('button')
+ b.type='button'
+ b.textContent=caption.childNodes[1].textContent
+ b.setAttribute('aria-label',b.textContent)
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')showCup(b)}
+ b.onfocus=()=>showCup(b)
+ b.onblur=()=>showCup(null)
+ b.onclick=()=>{showCup(b);wiggle()}
+ lineup.append(b)
+})
+lineup.onpointerleave=e=>{if(e.pointerType==='mouse')showCup(null)}
+document.addEventListener('pointerdown',e=>{if(!lineup.contains(e.target))showCup(null)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showCup(null)})
+const policy=document.querySelector('#policy')
+const titles={privacy:'Privacy Policy',choices:'Cookie & Ad Choices',terms:'Terms & Blind Box Rules',shipping:'Shipping & Returns',mail:'Email Policy'}
+const key='ticup-ad-choice',pixel='1901489374542860'
+const live=location.protocol==='https:'&&document.querySelector('meta[name="ticup-live"]')!==null
+const gpc=()=>navigator.globalPrivacyControl===true
+let choice=''
+try{choice=localStorage.getItem(key)||''}catch{}
+const allowed=()=>live&&choice==='yes'&&!gpc()
+const notice=document.querySelector('#adNotice')
+notice.hidden=!live||!!choice||gpc()
+document.querySelectorAll('[data-doc]').forEach(btn=>btn.onclick=()=>{
+ const id=btn.dataset.doc
+ policy.querySelectorAll('div').forEach(el=>el.hidden=el.id!==id)
+ policy.querySelector('h2').textContent=titles[id]
+ policy.querySelector('#currentChoice').textContent=gpc()?'Global Privacy Control is on.':allowed()?'Measurement is on.':'Measurement is off.'
+ policy.querySelector('[data-consent="yes"]').disabled=gpc()||!live
+ if(!policy.open)policy.showModal()
+ policy.scrollTop=0
+})
+policy.querySelector('.exit').onclick=()=>policy.close()
+function track(name,params={},id){
+ if(!allowed()||!window.fbq)return
+ try{window.fbq(name==='NotifyClick'?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
+}
+function startPixel(){
+ if(!allowed()||window.fbq)return
+ const q=window.fbq=window._fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)}
+ q.queue=[];q.push=q;q.version='2.0';q.loaded=true
+ q('set','autoConfig',false,pixel);q('init',pixel)
+ const script=document.createElement('script')
+ script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js'
+ document.head.append(script)
+ track('PageView')
+}
+function clearAds(){
+ if(window.fbq)window.fbq('consent','revoke')
+ for(const k of ['_fbp','_fbc'])for(const d of ['',location.hostname,location.hostname.split('.').slice(-2).join('.')])
+ document.cookie=k+'=; Max-Age=0; Path=/; Secure'+(d?'; Domain='+d:'')
+}
+document.querySelectorAll('[data-consent]').forEach(btn=>btn.onclick=()=>{
+ choice=gpc()?'no':btn.dataset.consent
+ try{localStorage.setItem(key,choice)}catch{}
+ notice.hidden=true;policy.close()
+ if(allowed())startPixel()
+ else{clearAds();if(window.fbq)location.reload()}
+})
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='yes'){choice='no';clearAds();if(window.fbq)location.reload()}})
+if(live&&gpc())clearAds()
+startPixel()
+document.querySelector('header a').addEventListener('click',()=>track('NotifyClick'))
+document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
+document.querySelector('#emailRequest').addEventListener('click',()=>track('EmailRequestClick'))</script></html>

@@ -119,6 +119,9 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 .material svg{width:26px;height:26px;padding:7px;flex:none;border-radius:50%;background:#fff9ff;stroke:#8e3a75;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .material dd{margin:0 0 0 50px;font-size:clamp(15px,1.25vw,18px);color:#523c66;max-width:46ch}
 @media(max-width:760px){.material{display:block;border-radius:24px}.material img{height:auto}.material>div{padding:24px 6% 30px}.material dd{margin:3px 0 0 50px}.material h2{font-size:clamp(28px,8vw,40px)}}
+#interest{display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,1.2vw,17px);margin:18px auto 5px;color:#512452;line-height:1.35}
+#interest svg{color:#bd4278;width:21px;height:21px}
+#interest strong{font-size:1.22em;font-variant-numeric:tabular-nums}
 #emailRequest{display:inline-block;text-decoration:none;border-radius:30px;background:#542672;color:white;font-weight:700;padding:12px 24px}</style>
 <header><div><img width=32 src="mark.svg" alt="">TiCup Studio</div><div class="notify-link"><span>100 boxes</span><a href="#notify">Notify Me <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#fffaff"/><path d="M3 6l9 7 9-7"/><path d="M12 17C10 15.5 6.8 13.3 6.8 10.9C6.8 8 10.3 7.2 12 9.5C13.7 7.2 17.2 8 17.2 10.9C17.2 13.3 14 15.5 12 17Z" fill="#e9518d" stroke="#fffaff" stroke-width="1"/></svg></a></div></header>
 <section>
@@ -134,6 +137,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <text x="61" y="132" font-size="61" font-weight="1000" text-anchor="middle" fill="#67265e">?</text>
 <path fill="#fff5ae" d="M75 40Q78 61 96 62Q78 65 75 83Q72 65 54 62Q72 60 75 40M125 32L129 44 140 47 129 50 125 62 121 50 110 47 121 44Z"/></svg></button>
 <div class="offer"><div>$79.99 USD<span>Tax included</span></div><div>99%+ Titanium<span>Cup body</span></div></div>
+<div id="interest" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21 4 13C-3 6 6-1 12 6 18-1 27 6 20 13Z"/></svg><span><strong id="total">39</strong> people on the waitlist</span></div>
 <article id="collection"><img fetchpriority="high" src="TC-soft1.jpg" alt="Leopard hearts, beach stickers, cream cat sleeve and purple hearts"><img fetchpriority="high" src="TC-soft2.jpg" alt="Blue blossoms, happy pink cloud, golden sparkle and silver stars"></article>
 </section>
 <div class="rules" aria-label="How it works"><ol>
@@ -202,6 +206,21 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <button data-doc="choices">Details</button><button data-consent="no">Decline</button><button data-consent="yes">Allow</button></div>
 <dialog id="gallery"><img alt=""><button aria-label="Close">×</button></dialog>
 <script>
+async function refreshCount(){
+ if(document.hidden||location.protocol==='file:')return
+ try{
+ const r=await fetch('waitlist.json?t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
+ if(!r.ok)return
+ const {count}=await r.json()
+ if(Number.isSafeInteger(count)&&count>=0){
+ const total=document.getElementById('total')
+ if(total.textContent!==String(count))total.textContent=String(count)
+ }
+ }catch{}
+}
+refreshCount()
+setInterval(refreshCount,30000)
+document.addEventListener('visibilitychange',refreshCount)
 const modal=document.querySelector('#gallery')
 for(const card of document.querySelectorAll('figure')){
 card.tabIndex=0

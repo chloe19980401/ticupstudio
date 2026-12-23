@@ -1,4 +1,4 @@
-<!doctype html><html lang=en-US><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><meta name="ticup-live" content="1"><title>Titanium Cup Blind Box | TiCup Studio</title>
+<!doctype html><html lang=en-US><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><link rel="icon" href="mark.svg"><meta name="ticup-live" content="1"><title>Titanium Cup Blind Box | TiCup Studio</title>
 <style>
 body{margin:auto;width:94%;max-width:1360px;background:#faf6ff;color:#281649;font:16px/1.5 ui-rounded,"Arial Rounded MT Bold",sans-serif;text-align:center}
 header,header div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
@@ -281,7 +281,7 @@ document.querySelectorAll('[data-doc]').forEach(btn=>btn.onclick=()=>{
 policy.querySelector('.exit').onclick=()=>policy.close()
 function track(name,params={},id){
  if(!allowed()||!window.fbq)return
- try{window.fbq(name==='NotifyClick'?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
+ try{window.fbq(['NotifyClick','EmailRequestClick'].includes(name)?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
 }
 function startPixel(){
  if(!allowed()||window.fbq)return

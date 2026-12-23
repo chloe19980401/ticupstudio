@@ -122,7 +122,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 #interest{display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,1.2vw,17px);margin:18px auto 5px;color:#512452;line-height:1.35}
 #interest svg{color:#bd4278;width:21px;height:21px}
 #interest strong{font-size:1.22em;font-variant-numeric:tabular-nums}
-#emailRequest{display:inline-block;text-decoration:none;border-radius:30px;background:#542672;color:white;font-weight:700;padding:12px 24px}</style>
+</style>
 <header><div><img width=32 src="/blind-box/mark.svg" alt="">TiCup Studio</div><div class="notify-link"><span>100 boxes</span><a href="#notify">Notify Me <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#fffaff"/><path d="M3 6l9 7 9-7"/><path d="M12 17C10 15.5 6.8 13.3 6.8 10.9C6.8 8 10.3 7.2 12 9.5C13.7 7.2 17.2 8 17.2 10.9C17.2 13.3 14 15.5 12 17Z" fill="#e9518d" stroke="#fffaff" stroke-width="1"/></svg></a></div></header>
 <section>
 <svg width="0" height="0" style="position:absolute"><filter id="fuzz" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".42" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -160,9 +160,10 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <aside id="notify" class="buy" aria-labelledby="buy-title">
 <h2 id="buy-title">First drop: just 100 boxes</h2>
 <p><strong>$79.99 USD per box · Tax included</strong><br>Ships 15 days after you order. Allow another 7–10 days for U.S. delivery.<br><strong>All blind box sales are final.</strong> <button class="inline-policy" data-doc="shipping">Shipping &amp; Returns</button></p>
-<p>Send us an email to get a welcome note and a reminder when sales open. A reminder doesn’t reserve a box.</p>
-<a id="emailRequest" href="mailto:hello@ticupstudio.com?subject=TiCup%20launch%20reminder&amp;body=Please%20notify%20me%20when%20the%20TiCup%20Blind%20Box%20goes%20on%20sale.">Email me at launch ↗</a>
-<p style="font-size:14px">Send the message in your email app to finish. Or email hello@ticupstudio.com with “Launch reminder”. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p><details><summary>Order details</summary>
+<p>Get a welcome email from Titi now and a reminder when sales open. Signing up doesn’t reserve a box.</p>
+<p style="font-size:14px">By signing up, you request two promotional emails. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p>
+<form id="signup"><input required type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Your email address"><button type="submit">Notify Me</button></form>
+<p class="status" role="status">Unsubscribe anytime.</p><details><summary>Order details</summary>
 <ol><li>When sales open, select a TiCup Blind Box.</li>
 <li>Keep all eight designs or skip one before checkout.</li>
 <li>Enter your shipping address and complete payment. Expect delivery about 22–25 days after you order, including 7–10 days in transit.</li></ol>
@@ -178,12 +179,14 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <dialog id="policy" aria-labelledby="policyTitle">
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
-<p>TiCup Studio uses your email address and message to handle your request for a launch alert via Alibaba Mail. Please send only your request. We remove your address from the reminder list if you opt out or within 30 days after launch. GitHub Pages receives your IP address and browser details to serve this website.</p>
-<p>With your permission, Meta receives browser and ad identifiers, page URLs, network information, page and design views, and reminder button clicks for ad measurement and personalization. We do not send your email or message to Meta. We do not sell your address. Ad measurement may count as sharing under some state laws. Providers may process data outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p><p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
+<p>TiCup Studio operates this US launch list. We use your email address to send a welcome message and a launch alert. We store it with your signup date, a random unsubscribe code and delivery status. We use GitHub Pages, Cloudflare Workers, Cloudflare D1 and Alibaba Mail to run this service. Our server receives your IP address and browser details to deliver the site.</p>
+<p>With your permission, we use Meta Pixel to measure new signups. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, reminder clicks and new signups. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
+<p>We keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
+<p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
 </div>
 <div id="choices" hidden>
-<p>We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and reminder clicks. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
+<p>We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and new signups. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
 <p>You can refuse or change your choice without losing access. Turning tracking off stops future site events, but cannot recall events already shared. Global Privacy Control overrides approval.</p>
 <p id="currentChoice"></p><button data-consent="no">Decline</button> <button data-consent="yes">Allow measurement</button>
 </div>
@@ -199,7 +202,9 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <p><strong>Problems with your order?</strong> If your cup arrives damaged or defective, your order is missing, or you receive a design you excluded, email us with your order number. The final-sale policy does not limit your rights under applicable law.</p>
 </div>
 <div id="mail" hidden>
-<p>Sending an email request signs you up for a welcome email and one promotional launch reminder. Opening your email app alone does not subscribe you. To opt out, send “Unsubscribe” to hello@ticupstudio.com from the same address. No account or fee is required.</p></div>
+<p>Submitting your own email requests two marketing messages from TiCup Studio about the first drop. We send a welcome email when you join and a reminder when sales open. Signing up twice with the same address will not create another active subscription.</p>
+<p>To leave the list, follow the unsubscribe link in either email and confirm. We remove the subscription immediately. You can also contact us by email. No account or fee is required.</p>
+</div>
 <p>TiCup Studio · 98 Cuttermill Road, Suite 466 S, Great Neck, NY 11021, USA · <a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a></p>
 </dialog>
 <div id="adNotice" hidden>May we use Meta cookies to measure ads? You can sign up either way.
@@ -209,7 +214,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 async function refreshCount(){
  if(document.hidden||location.protocol==='file:')return
  try{
- const r=await fetch('/blind-box/waitlist.json?t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
+ const r=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
  if(!r.ok)return
  const {count}=await r.json()
  if(Number.isSafeInteger(count)&&count>=0){
@@ -310,4 +315,22 @@ if(live&&gpc())clearAds()
 startPixel()
 document.querySelector('header a').addEventListener('click',()=>track('NotifyClick'))
 document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
-document.querySelector('#emailRequest').addEventListener('click',()=>track('EmailRequestClick'))</script></html>
+const signup=document.querySelector('#signup'),statusLine=document.querySelector('.buy .status')
+signup.onsubmit=async e=>{
+ e.preventDefault()
+ if(location.protocol==='file:'){statusLine.textContent='Offline preview. No email was sent.';return}
+ const btn=signup.querySelector('button')
+ btn.disabled=true
+ statusLine.textContent='Signing up…'
+ try{
+ const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:signup.elements.email.value.trim()}),signal:AbortSignal.timeout(20000)})
+ const data=await response.json()
+ if(!response.ok||!data.ok)throw Error()
+ if(data.event)track('Lead',{},data.event)
+ refreshCount()
+ signup.reset()
+ statusLine.textContent='You’re on the list! If you’re new, look for a welcome email from Titi.'
+ }catch{statusLine.textContent='We couldn’t confirm your signup. Please try again later.'}
+ finally{btn.disabled=false}
+}
+</script></html>

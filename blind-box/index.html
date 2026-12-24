@@ -180,7 +180,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
 <p>TiCup Studio operates this US launch list. We use your email address to send a welcome message and a launch alert. We store it with your signup date, a random unsubscribe code and delivery status. We use GitHub Pages, Cloudflare Workers, Cloudflare D1 and Alibaba Mail to run this service. Our server receives your IP address and browser details to deliver the site.</p>
-<p>With your permission, we use Meta Pixel to measure new signups. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, reminder clicks and new signups. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
+<p>With your permission, we use Meta Pixel and the Conversions API to measure new signups. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, reminder clicks and new signups. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
 <p>We keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
 <p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
@@ -315,6 +315,17 @@ if(live&&gpc())clearAds()
 startPixel()
 document.querySelector('header a').addEventListener('click',()=>track('NotifyClick'))
 document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
+function measurement(){
+ if(!allowed())return {}
+ const fields={consent:true}
+ try{
+  for(const k of ['fbp','fbc']){
+   const value=document.cookie.split(/; */).find(c=>c.startsWith('_'+k+'='))?.slice(5)
+   if(value&&value.length<=310)fields[k]=value
+  }
+ }catch{}
+ return fields
+}
 const signup=document.querySelector('#signup'),statusLine=document.querySelector('.buy .status')
 signup.onsubmit=async e=>{
  e.preventDefault()
@@ -323,7 +334,7 @@ signup.onsubmit=async e=>{
  btn.disabled=true
  statusLine.textContent='Signing up…'
  try{
- const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:signup.elements.email.value.trim()}),signal:AbortSignal.timeout(20000)})
+ const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...measurement(),email:signup.elements.email.value.trim()}),signal:AbortSignal.timeout(20000)})
  const data=await response.json()
  if(!response.ok||!data.ok)throw Error()
  if(data.event)track('Lead',{},data.event)

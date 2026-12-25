@@ -124,6 +124,17 @@ try{
  history.replaceState(null,'',location.pathname)
  }
 }catch{}
+if(location.hash==='#cart-cocoa'){
+ history.replaceState(null,'',location.pathname)
+ const qty=Number(sessionStorage.getItem('cocoaQty'))
+ sessionStorage.removeItem('cocoaQty')
+ if(Number.isInteger(qty)&&qty>=1&&qty<=5){
+ const total=(cart['TC-01']||0)+qty
+ if(total<=5)cart['TC-01']=total
+ openCart()
+ if(total>5)$('#note').textContent='Maximum 5 per design. Adjust your cart to continue.'
+ }
+}
 render()
 if(location.protocol.startsWith('http')&&await fetch(endpoint+'/ready').then(r=>r.json()).catch(()=>false)===true){ready=true;$('#status').textContent='USD · U.S. delivery';render()}
 

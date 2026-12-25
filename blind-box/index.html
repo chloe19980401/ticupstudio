@@ -122,6 +122,13 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 #interest{display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,1.2vw,17px);margin:18px auto 5px;color:#512452;line-height:1.35}
 #interest svg{color:#bd4278;width:21px;height:21px}
 #interest strong{font-size:1.22em;font-variant-numeric:tabular-nums}
+.cupPhoto{display:contents}
+.friend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px auto 6px}
+.friend button{font-family:inherit;font-size:15px;font-weight:600;color:#562854;background:#fff8fd;padding:12px 16px;border:1px solid #b98cae;border-radius:30px;box-shadow:none;cursor:pointer}
+.friend button:hover{background:#ffe6f5}
+.friend svg{vertical-align:middle;margin-right:6px}
+#shareURL{max-width:90%;width:350px}
+#shareFeedback:empty{display:none}
 </style>
 <header><div><img width=32 src="/blind-box/mark.svg" alt="">TiCup Studio</div><div class="notify-link"><span>100 boxes</span><a href="#notify">Notify Me <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#fffaff"/><path d="M3 6l9 7 9-7"/><path d="M12 17C10 15.5 6.8 13.3 6.8 10.9C6.8 8 10.3 7.2 12 9.5C13.7 7.2 17.2 8 17.2 10.9C17.2 13.3 14 15.5 12 17Z" fill="#e9518d" stroke="#fffaff" stroke-width="1"/></svg></a></div></header>
 <section>
@@ -138,16 +145,16 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <path fill="#fff5ae" d="M75 40Q78 61 96 62Q78 65 75 83Q72 65 54 62Q72 60 75 40M125 32L129 44 140 47 129 50 125 62 121 50 110 47 121 44Z"/></svg></button>
 <div class="offer"><div>$79.99 USD<span>Tax included</span></div><div>99%+ Titanium<span>Cup body</span></div></div>
 <div id="interest" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21 4 13C-3 6 6-1 12 6 18-1 27 6 20 13Z"/></svg><span><strong id="total">39</strong> people on the waitlist</span></div>
-<article id="collection"><img fetchpriority="high" src="/blind-box/TC-soft1.jpg" alt="Leopard hearts, beach stickers, cream cat sleeve and purple hearts"><img fetchpriority="high" src="/blind-box/TC-soft2.jpg" alt="Blue blossoms, happy pink cloud, golden sparkle and silver stars"></article>
+<article id="collection"><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-soft1-800.webp"><img width="800" style="aspect-ratio:3/2;height:auto" fetchpriority="high" src="/blind-box/TC-soft1.jpg" alt="Leopard hearts, beach stickers, cream cat sleeve and purple hearts"></picture><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-soft2-800.webp"><img width="800" style="aspect-ratio:3/2;height:auto" fetchpriority="high" src="/blind-box/TC-soft2.jpg" alt="Blue blossoms, happy pink cloud, golden sparkle and silver stars"></picture></article>
 </section>
 <div class="rules" aria-label="How it works"><ol>
 <li><svg viewBox="0 0 32 32"><path d="M3 9L16 3 29 9V23L16 29 3 23ZM3 9L16 15 29 9M16 15V29M10 6L23 12V18"/></svg><div><strong>One box, one cup</strong>Each box contains one surprise cup from the eight designs.</div></li>
 <li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M9 16H23"/></svg><div><strong>Skip one if you like</strong>Keep all eight in the draw or rule out one design.</div></li>
 <li><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6"/><path d="M9 9h3m8 0h3M9 23h3m8 0h3M14 16h4" stroke-width="3"/></svg><div><strong>Equal odds</strong>Each design has a 1 in 8 chance, or 1 in 7 if you skip one.</div></li>
 </ol></div>
-<h2 class="slogan">One little box. <span>Eight big adventures.</span></h2><main><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story0.jpg" alt="Leopard hearts tumbler with Titi — Cocoa Crush"><figcaption><b>01</b>Cocoa Crush</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story1.jpg" alt="Beach stickers tumbler with Titi — Ocean Postcard"><figcaption><b>02</b>Ocean Postcard</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story2.jpg" alt="Cream cat sleeve tumbler with Titi — Vanilla Purr"><figcaption><b>03</b>Vanilla Purr</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story3.jpg" alt="Purple hearts tumbler with Titi — Velvet Valentine"><figcaption><b>04</b>Velvet Valentine</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story4.jpg" alt="Blue blossoms tumbler with Titi — Petal Tide"><figcaption><b>05</b>Petal Tide</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story5.jpg" alt="Pink cloud tumbler with Titi — Bubblegum Cloud"><figcaption><b>06</b>Bubblegum Cloud</figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story6.jpg" alt="Golden sparkle tumbler with a titanium straw and Titi — Honey Frost"><figcaption><b>07</b>Honey Frost<span class="straw">Titanium straw</span></figcaption></figure><figure><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story7.jpg" alt="Silver stars tumbler with Titi — Silver Wish"><figcaption><b>08</b>Silver Wish</figcaption></figure></main>
+<h2 class="slogan">One little box. <span>Eight big adventures.</span></h2><main><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story0-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story0.jpg" alt="Leopard hearts tumbler with Titi — Cocoa Crush"></picture><figcaption><b>01</b>Cocoa Crush</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story1-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story1.jpg" alt="Beach stickers tumbler with Titi — Ocean Postcard"></picture><figcaption><b>02</b>Ocean Postcard</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story2-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story2.jpg" alt="Cream cat sleeve tumbler with Titi — Vanilla Purr"></picture><figcaption><b>03</b>Vanilla Purr</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story3-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story3.jpg" alt="Purple hearts tumbler with Titi — Velvet Valentine"></picture><figcaption><b>04</b>Velvet Valentine</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story4-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story4.jpg" alt="Blue blossoms tumbler with Titi — Petal Tide"></picture><figcaption><b>05</b>Petal Tide</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story5-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story5.jpg" alt="Pink cloud tumbler with Titi — Bubblegum Cloud"></picture><figcaption><b>06</b>Bubblegum Cloud</figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story6-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story6.jpg" alt="Golden sparkle tumbler with a titanium straw and Titi — Honey Frost"></picture><figcaption><b>07</b>Honey Frost<span class="straw">Titanium straw</span></figcaption></figure><figure><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-story7-800.webp"><img loading="lazy" width="100%" style="aspect-ratio:1" src="/blind-box/TC-story7.jpg" alt="Silver stars tumbler with Titi — Silver Wish"></picture><figcaption><b>08</b>Silver Wish</figcaption></figure></main>
 <div class="material" role="region" aria-labelledby="why-ti">
-<img loading="lazy" src="/blind-box/TC-titi.jpg" alt="Titi warming up with a little titanium mug">
+<picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-titi-800.webp"><img loading="lazy" src="/blind-box/TC-titi.jpg" alt="Titi warming up with a little titanium mug"></picture>
 <div><h2 id="why-ti">Why <span>Titanium?</span></h2>
 <dl>
 <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 16 8M6 18C3 7 12 3 21 3Q21 9 17 13L13 14H16Q12 19 6 18Z"/></svg>Light in your bag</dt>
@@ -163,7 +170,9 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <p>Enter the 6-digit code we email you to join. Get a welcome email from Titi and a reminder when sales open. Signing up doesn’t reserve a box.</p>
 <p style="font-size:14px">After verification, you’ll receive two promotional emails. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p>
 <form id="signup"><input required type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Your email address"><input name="code" required disabled hidden type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-label="6-digit email code" placeholder="6-digit code"><button type="submit">Send Code</button><button type="button" hidden id="change">Change email</button><button type="button" hidden id="resend">Resend code</button></form>
-<p class="status" role="status">Verify your email to join. Unsubscribe anytime.</p><details><summary>Order details</summary>
+<p class="status" role="status">Verify your email to join. Unsubscribe anytime.</p><div class="friend"><button type="button" id="shareFriend"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share with a friend</button><button type="button" id="copyLink">Copy link</button></div>
+<input hidden readonly aria-label="Share link" id="shareURL"><div role="status" id="shareFeedback"></div>
+<details><summary>Order details</summary>
 <ol><li>When sales open, select a TiCup Blind Box.</li>
 <li>Keep all eight designs or skip one before checkout.</li>
 <li>Enter your shipping address and complete payment. Expect delivery about 22–25 days after you order, including 7–10 days in transit.</li></ol>
@@ -186,7 +195,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
 </div>
 <div id="choices" hidden>
-<p>We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and new signups. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
+<p>We count page loads, friend referrals and signup steps in aggregate without saving contact details in these counts. With permission we also measure share button clicks, copies and share actions. Shared links contain only a generic referral label. We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and new signups. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
 <p>You can refuse or change your choice without losing access. Turning tracking off stops future site events, but cannot recall events already shared. Global Privacy Control overrides approval.</p>
 <p id="currentChoice"></p><button data-consent="no">Decline</button> <button data-consent="yes">Allow measurement</button>
 </div>
@@ -211,10 +220,13 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <button data-doc="choices">Details</button><button data-consent="no">Decline</button><button data-consent="yes">Allow</button></div>
 <dialog id="gallery"><img alt=""><button aria-label="Close">×</button></dialog>
 <script>
+let initialVisit=true
 async function refreshCount(){
  if(document.hidden||location.protocol==='file:')return
  try{
- const r=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
+ const first=initialVisit
+ initialVisit=false
+ const r=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?'+(first?'visit='+trafficSource()+'&':'')+'t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
  if(!r.ok)return
  const {count}=await r.json()
  if(Number.isSafeInteger(count)&&count>=0){
@@ -230,7 +242,7 @@ const modal=document.querySelector('#gallery')
 for(const card of document.querySelectorAll('figure')){
 card.tabIndex=0
 card.setAttribute('role','button')
-card.onclick=()=>{modal.firstChild.src=card.firstChild.src;modal.firstChild.alt=card.firstChild.alt;modal.querySelector('.straw')?.remove()
+card.onclick=()=>{modal.firstChild.src=card.querySelector("img").src;modal.firstChild.alt=card.querySelector("img").alt;modal.querySelector('.straw')?.remove()
 const note=card.querySelector('.straw')
 if(note)modal.append(note.cloneNode(true))
 modal.showModal()}
@@ -284,9 +296,31 @@ document.querySelectorAll('[data-doc]').forEach(btn=>btn.onclick=()=>{
  policy.scrollTop=0
 })
 policy.querySelector('.exit').onclick=()=>policy.close()
+const apiBase='https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/'
+function trafficSource(){
+ const p=new URLSearchParams(location.search)
+ if(p.has('fbclid'))return 'meta'
+ if(p.get('ref')==='friend')return 'friend'
+ return ['fb','ig','facebook','instagram','meta'].includes((p.get('utm_source')||'').toLowerCase())?'meta':'other'
+}
+function record(name,id){
+ if(!allowed())return
+ try{
+ const data={...measurement(),name,id,source:trafficSource()}
+ fetch(apiBase+'measure',{method:'POST',body:JSON.stringify(data),keepalive:true,referrerPolicy:'no-referrer',credentials:'omit'}).catch(()=>{})
+ }catch{}
+}
+function shareMetric(name){
+ if(!allowed())return
+ try{
+ const id=crypto.randomUUID()
+ track(name,{},id)
+ record(name,id)
+ }catch{}
+}
 function track(name,params={},id){
  if(!allowed()||!window.fbq)return
- try{window.fbq(['NotifyClick','EmailRequestClick'].includes(name)?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
+ try{window.fbq(['NotifyClick','EmailRequestClick','ShareClick','ShareCopy','ShareReturn'].includes(name)?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
 }
 function startPixel(){
  if(!allowed()||window.fbq)return
@@ -296,7 +330,9 @@ function startPixel(){
  const script=document.createElement('script')
  script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js'
  document.head.append(script)
- track('PageView')
+ const pageID=crypto.randomUUID()
+ track('PageView',{},pageID)
+ record('PageView',pageID)
 }
 function clearAds(){
  if(window.fbq)window.fbq('consent','revoke')
@@ -356,7 +392,7 @@ async function requestSignup(verify){
  statusLine.textContent=verify?'Checking code…':'Sending code…'
  try{
   const email=emailField.value.trim()
-  const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/'+(verify?'verify':'subscribe'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(verify?{email,code:pin.value.trim(),...measurement()}:{email}),signal:AbortSignal.timeout(20000)})
+  const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/'+(verify?'verify':'subscribe'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,source:trafficSource(),...(verify?{code:pin.value.trim(),...measurement()}:{})}),signal:AbortSignal.timeout(20000)})
   if(response.status===429){statusLine.textContent='Too many requests. Wait a minute or try again in 10 minutes.';return}
   if(response.status===422){statusLine.textContent='Invalid or expired code. Check the latest email or request a new code.';return}
   if(!response.ok)throw Error()
@@ -374,5 +410,29 @@ async function requestSignup(verify){
   refreshCount()
  }catch{statusLine.textContent=verify?'Could not confirm. Please try again.':'Could not send a code. Check your address and try again.'}
  finally{busy=false;submit.disabled=change.disabled=false}
+}
+const shareLink='https://ticupstudio.com/blind-box/?ref=friend'
+const feedback=document.querySelector('#shareFeedback'),manual=document.querySelector('#shareURL')
+async function copyLink(){
+ try{
+  await navigator.clipboard.writeText(shareLink)
+  feedback.textContent='Link copied!'
+  shareMetric('ShareCopy')
+ }catch{
+  manual.hidden=false
+  manual.value=shareLink
+  manual.select()
+  feedback.textContent='Copy this link to share.'
+ }
+}
+document.querySelector('#copyLink').onclick=()=>{shareMetric('ShareClick');return copyLink()}
+document.querySelector('#shareFriend').onclick=async()=>{
+ feedback.textContent=''
+ shareMetric('ShareClick')
+ if(!navigator.share)return copyLink()
+ try{
+  await navigator.share({title:'TiCup Studio',text:'Which of the eight titanium cups would you pick?',url:shareLink})
+  shareMetric('ShareReturn')
+ }catch(e){if(e.name!=='AbortError')await copyLink()}
 }
 </script></html>

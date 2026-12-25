@@ -1,4 +1,16 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon" href="icon32.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon180.png"><link rel="manifest" href="site.webmanifest"><title>TiCup Studio — Christmas Blind Box</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon" href="icon32.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon180.png"><link rel="manifest" href="site.webmanifest"><link rel="preload" as="image" href="arcade-fast.webp" fetchpriority="high"><script>
+if(location.protocol.startsWith('http')&&!navigator.connection?.saveData){
+ const seen=new Set()
+ function warm(e){
+  const a=e.target.closest?.('a[href^="TC-"]')
+  if(!a||seen.has(a.href))return
+  seen.add(a.href)
+  const l=document.createElement('link')
+  l.rel='prefetch';l.href=a.href;l.as='document';document.head.appendChild(l)
+ }
+ for(const event of ['pointerover','focusin'])document.addEventListener(event,warm,{passive:true})
+}
+</script><title>TiCup Studio — Christmas Blind Box</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1540px;padding:0 4%;background:#fffcfa;color:#302038;font:16px Arial}nav,article>div,header{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding:20px 0;font:bold 24px Georgia}button,a{color:inherit;border:none;border-radius:50px;padding:13px 20px;text-decoration:none;font:600 14px Arial;background:transparent;cursor:pointer}#cart,.add,section a,#pay{background:#342039;color:white}#count{background:#ffdbe6;color:#422333;padding:3px 7px;border-radius:20px}section{isolation:isolate;position:relative;border-radius:30px;overflow:hidden;padding:5% 6%;background:#ffdfeb;color:#721531}h1{font:clamp(50px,6.7vw,106px)/.92 Georgia;letter-spacing:-.06em;margin:24px 0}h1 i{color:#ac2041}section p{margin:18px 0 26px;line-height:1.6}section a{display:inline-block;background:#8d1234;padding:16px 24px}small{letter-spacing:.15em;font:bold 11px Arial}h2{font:36px Georgia;letter-spacing:-.04em;margin:0}#shop{margin:42px 0 20px}main{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 20px}article img{background:white;padding:7%;width:100%;border-radius:20px}h3{margin:14px 0 4px;font:24px Georgia}article p,#status,dialog p{font-size:14px;color:#726778}.add,#pay{width:100%;margin-top:13px}.step{display:inline-flex;align-items:center;justify-content:space-between;background:#f3edf6;border-radius:30px;padding:3px;gap:5px}.step button{width:36px;height:36px;font:21px Arial;padding:0;background:white;box-shadow:0 1px 4px #43244516}.step output{width:20px;text-align:center;font:bold 15px Arial}button:disabled{opacity:.4;cursor:default}button:hover:enabled,section a:hover{background:#8d2348;color:white}footer{text-align:center;padding:50px 0}footer a{color:#961937}dialog{margin:0 0 0 auto;width:min(460px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;padding:26px;background:#fffcfa;color:inherit}dialog::backdrop{background:#26182e66;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}#close{font-size:24px;background:#f2eaf3;padding:6px 12px}.line{display:grid;grid-template-columns:22% 1fr auto;gap:12px;padding:22px 0;border-bottom:1px solid #e5dfe5}.line img{width:100%;border-radius:14px}.line p{margin:5px 0 10px}aside{text-align:right;font-weight:bold}aside button{display:block;margin:10px 0 0 auto;font-size:12px;padding:6px;text-decoration:underline}#lines{margin:16px 0 30px}#pay{background:#ffc439;color:#153369;height:52px}#more{width:100%}#note{text-align:center}
 @media(max-width:980px){main{grid-template-columns:1fr 1fr}}
@@ -6,7 +18,7 @@
 
 @media(max-width:650px){}
 section{background:#ffe1ea;padding:4% 0 4% 4%;min-height:37vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.art{position:absolute;inset:0 0 0 39%;z-index:-1;background:url(arcade-v1.webp) center 18.4%/100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.art{position:absolute;inset:0 0 0 39%;z-index:-1;background:url(arcade-fast.webp) center 18.4%/100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 14%)}
 section a{display:inline-flex;align-items:center;background:linear-gradient(145deg,#a62556,#801634);box-shadow:0 5px 14px #9a204425,inset 0 1px 1px #ffffff50}
 section h1{font-size:min(6.35vw,94px);margin:16px 0}section p{margin:0 0 18px}
 @media(min-width:1300px){section{min-height:480px}}
@@ -24,7 +36,7 @@ section h1{font-size:5.8cqw;margin:1cqw 0}section p{font-size:1.26cqw;margin-bot
 <header id="shop"><h2>Pick your favorite</h2><p id="status">USD · U.S. delivery</p></header><main></main><footer><a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a><br><br>Prefer a surprise? <a href="https://ticupstudio.com/blind-box/">Explore the blind box<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:10px"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 <dialog aria-labelledby="title"><header><h2 id="title">Your cart</h2><button id="close" aria-label="Close">×</button></header><div id="lines"></div><header><strong>Total · USD</strong><strong id="total" aria-live="polite"></strong></header><button id="pay" disabled>Check out with PayPal</button><p id="note" role="status"></p><button id="more">Continue shopping</button></dialog>
 <script type=module >
-export const products=['Cocoa Crush','Ocean Postcard','Vanilla Purr','Velvet Valentine','Petal Tide','Bubblegum Cloud','Honey Frost','Silver Wish'].map((name,i)=>({name,sku:'TC-0'+(i+1),image:'cup'+i+'.webp',price:[129,129,139,129,129,129,149,129][i]*100,detail:['Leopard print & hearts','Beach stickers','Cream cat sleeve','Violet hearts','Blue blossoms','Pink character & strap','Golden sparkle & straw','Silver stars'][i]}))
+export const products=['Cocoa Crush','Ocean Postcard','Vanilla Purr','Velvet Valentine','Petal Tide','Bubblegum Cloud','Honey Frost','Silver Wish'].map((name,i)=>({name,sku:'TC-0'+(i+1),image:'fast-cup'+i+'.webp',price:[129,129,139,129,129,129,149,129][i]*100,detail:['Leopard print & hearts','Beach stickers','Cream cat sleeve','Violet hearts','Blue blossoms','Pink character & strap','Golden sparkle & straw','Silver stars'][i]}))
 
 
 export function basket(items){
@@ -81,7 +93,7 @@ for(const p of products){
  let qty=1
  const card=document.createElement('article')
  card.id=p.sku
- card.innerHTML=`<a style="display:block;padding:0;color:inherit;font:inherit" href="${p.sku}.html"><img src="${p.image}" alt="${p.name}"><h3>${p.name}</h3></a><p>${p.detail}</p><div><b>${money(p.price)}</b></div><button class="add">Add to cart</button>`
+ card.innerHTML=`<a style="display:block;padding:0;color:inherit;font:inherit" href="${p.sku}.html"><img style="aspect-ratio:1" decoding="async" loading="${products.indexOf(p)<2?'eager':'lazy'}" src="${p.image}" alt="${p.name}"><h3>${p.name}</h3></a><p>${p.detail}</p><div><b>${money(p.price)}</b></div><button class="add">Add to cart</button>`
  $('main').append(card)
  step(card.querySelector('div'),p,qty,n=>{qty=n;card.querySelector('b').textContent=money(n*p.price)})
  card.querySelector('.add').onclick=()=>{

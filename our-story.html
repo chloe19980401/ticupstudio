@@ -11,6 +11,14 @@ main{max-width:1680px;margin:auto;padding:0 3vw}h1,h2,p,figure{margin:0}h1,h2{fo
 .material{margin:7vw 0 0;background:#e5f1ef;color:#153b43}.material img{height:auto;width:100%;display:block}.material figure{padding:3vw 0 3vw 3vw}.material img{border-radius:18px}.material figcaption{display:flex;justify-content:space-between;padding:10px 4%;font-size:14px}.material a{font-size:15px}.end{text-align:center;padding:7vw 0}.cups{display:flex;justify-content:center;margin:40px 0 0}.cups a{width:12.5%;transition:transform .25s}.cups a:hover{transform:translateY(-7px)}.cups img{height:auto;width:100%;mix-blend-mode:multiply}.end p{margin-inline:auto}footer{border-top:1px solid #3526352d}
 @media(max-width:760px){body{font-size:16px}nav,.links,footer{gap:12px;font-size:14px}nav{padding:16px 4vw}.brand{font-size:18px;gap:4px}.brand img{width:26px}.lead,.material,.trip{grid-template-columns:1fr}.copy{padding:32px 6vw}.lead img{min-height:0;aspect-ratio:1;object-position:center 41%}small{margin-bottom:15px}.intro,.end{padding:56px 4vw}.trip{gap:32px;padding:0 3vw}.material{margin-top:50px}.material figure{padding:18px 18px 0}.material .copy{padding-top:15px}.cups{flex-wrap:wrap}.cups a{width:25%}footer{flex-wrap:wrap}.links{white-space:nowrap}}
 @media(max-width:365px){nav .brand img{display:none}.links{gap:10px}}
+/*scene-depth*/
+.trip{gap:3vw;padding:1vw 2vw}
+.trip .scene{transition:transform .55s;box-shadow:0 14px 30px #37271a16;transform:perspective(66vw) rotateY(var(--turn,0deg))}
+.trip a:first-child{--turn:19deg}.trip a:last-child{--turn:-19deg}
+.trip a:hover .scene,.trip a:focus-visible .scene{transform:perspective(66vw) rotateY(0deg)}
+.trip b{margin-top:clamp(26px,3vw,60px)}
+@media(max-width:760px){.trip{gap:38px;padding:0 6vw}.trip .scene{transform:perspective(135vw) rotateY(var(--turn,0deg))}.trip a:first-child{--turn:10deg}.trip a:last-child{--turn:-10deg}}
+@media(prefers-reduced-motion:reduce){.trip .scene{transition:none}}
 </style></head>
 <body><nav aria-label="Main"><a href="/" class="brand"><img src="favicon.svg" alt="">TiCup Studio</a><div class="links"><a href="/#shop">Shop cups</a><a aria-current="page" href="/our-story.html">Our Story</a></div></nav>
 <main>

@@ -72,7 +72,7 @@ header a{color:#65255e;background:#ffdeed;border-radius:24px;text-decoration:non
 
 #signup{display:flex;flex-wrap:wrap;gap:10px;max-width:490px;margin:auto}
 #signup input{border:1px solid #d2b6e6;border-radius:32px;font:inherit;min-width:0;padding:12px 18px;flex:1 1 210px}
-#signup button{flex:1 0 auto}
+#signup button{flex:1 0 auto}#signup [hidden]{display:none}#signup input[readonly]{flex-basis:100%;background:#fff8fc}#signup button[type=button]{background:none;color:#54255d;box-shadow:none;font-size:14px;padding:8px}#signup button:disabled{opacity:.6}
 @media(max-width:370px){header div{font-size:14px;gap:3px}header a{padding:6px}}
 
 .box{border:0;background:none;padding:0;cursor:pointer}
@@ -160,10 +160,10 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <aside id="notify" class="buy" aria-labelledby="buy-title">
 <h2 id="buy-title">First drop: just 100 boxes</h2>
 <p><strong>$79.99 USD per box · Tax included</strong><br>Ships 15 days after you order. Allow another 7–10 days for U.S. delivery.<br><strong>All blind box sales are final.</strong> <button class="inline-policy" data-doc="shipping">Shipping &amp; Returns</button></p>
-<p>Get a welcome email from Titi now and a reminder when sales open. Signing up doesn’t reserve a box.</p>
-<p style="font-size:14px">By signing up, you request two promotional emails. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p>
-<form id="signup"><input required type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Your email address"><button type="submit">Notify Me</button></form>
-<p class="status" role="status">Unsubscribe anytime.</p><details><summary>Order details</summary>
+<p>Enter the 6-digit code we email you to join. Get a welcome email from Titi and a reminder when sales open. Signing up doesn’t reserve a box.</p>
+<p style="font-size:14px">After verification, you’ll receive two promotional emails. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p>
+<form id="signup"><input required type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Your email address"><input name="code" required disabled hidden type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-label="6-digit email code" placeholder="6-digit code"><button type="submit">Send Code</button><button type="button" hidden id="change">Change email</button><button type="button" hidden id="resend">Resend code</button></form>
+<p class="status" role="status">Verify your email to join. Unsubscribe anytime.</p><details><summary>Order details</summary>
 <ol><li>When sales open, select a TiCup Blind Box.</li>
 <li>Keep all eight designs or skip one before checkout.</li>
 <li>Enter your shipping address and complete payment. Expect delivery about 22–25 days after you order, including 7–10 days in transit.</li></ol>
@@ -179,7 +179,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <dialog id="policy" aria-labelledby="policyTitle">
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
-<p>TiCup Studio operates this US launch list. We use your email address to send a welcome message and a launch alert. We store it with your signup date, a random unsubscribe code and delivery status. We use GitHub Pages, Cloudflare Workers, Cloudflare D1 and Alibaba Mail to run this service. Our server receives your IP address and browser details to deliver the site.</p>
+<p>TiCup Studio operates this US launch list. We use your email address to send a verification code, then a welcome message and a launch alert. We store it with your signup date, a random unsubscribe code and delivery status. We use GitHub Pages, Cloudflare Workers, Cloudflare D1 and Alibaba Mail to run this service. Our server receives your IP address and browser details to deliver the site.</p>
 <p>With your permission, we use Meta Pixel and the Conversions API to measure new signups. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, reminder clicks and new signups. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
 <p>We keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
 <p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
@@ -202,7 +202,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <p><strong>Problems with your order?</strong> If your cup arrives damaged or defective, your order is missing, or you receive a design you excluded, email us with your order number. The final-sale policy does not limit your rights under applicable law.</p>
 </div>
 <div id="mail" hidden>
-<p>Submitting your own email requests two marketing messages from TiCup Studio about the first drop. We send a welcome email when you join and a reminder when sales open. Signing up twice with the same address will not create another active subscription.</p>
+<p>Confirming your email requests two marketing messages from TiCup Studio about the first drop. We send a welcome email when you join and a reminder when sales open. Signing up twice with the same address will not create another active subscription.</p>
 <p>To leave the list, follow the unsubscribe link in either email and confirm. We remove the subscription immediately. You can also contact us by email. No account or fee is required.</p>
 </div>
 <p>TiCup Studio · 98 Cuttermill Road, Suite 466 S, Great Neck, NY 11021, USA · <a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a></p>
@@ -327,21 +327,52 @@ function measurement(){
  return fields
 }
 const signup=document.querySelector('#signup'),statusLine=document.querySelector('.buy .status')
-signup.onsubmit=async e=>{
- e.preventDefault()
- if(location.protocol==='file:'){statusLine.textContent='Offline preview. No email was sent.';return}
- const btn=signup.querySelector('button')
- btn.disabled=true
- statusLine.textContent='Signing up…'
+const emailField=signup.elements.email, pin=signup.elements.code, submit=signup.querySelector('[type=submit]'), resend=signup.querySelector('#resend'), change=signup.querySelector('#change')
+let busy=false,cooldown
+function stage(confirming){
+ clearInterval(cooldown)
+ emailField.readOnly=confirming
+ pin.hidden=resend.hidden=change.hidden=pin.disabled=!confirming
+ pin.value=''
+ submit.textContent=confirming?'Confirm & Join':'Send Code'
+ if(confirming){
+  pin.focus()
+  let seconds=60
+  resend.disabled=true
+  resend.textContent='Resend in 60s'
+  cooldown=setInterval(()=>{
+   resend.textContent=--seconds?'Resend in '+seconds+'s':'Resend code'
+   if(!seconds){clearInterval(cooldown);resend.disabled=false}
+  },1000)
+ }
+}
+change.onclick=()=>{if(!busy){stage(false);emailField.focus();statusLine.textContent='Check your email address, then request a new code.'}}
+resend.onclick=()=>requestSignup(false)
+signup.onsubmit=e=>{e.preventDefault();return requestSignup(!pin.disabled)}
+async function requestSignup(verify){
+ if(busy)return
+ busy=true
+ submit.disabled=change.disabled=true
+ statusLine.textContent=verify?'Checking code…':'Sending code…'
  try{
- const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...measurement(),email:signup.elements.email.value.trim()}),signal:AbortSignal.timeout(20000)})
- const data=await response.json()
- if(!response.ok||!data.ok)throw Error()
- if(data.event)track('Lead',{},data.event)
- refreshCount()
- signup.reset()
- statusLine.textContent='You’re on the list! If you’re new, look for a welcome email from Titi.'
- }catch{statusLine.textContent='We couldn’t confirm your signup. Please try again later.'}
- finally{btn.disabled=false}
+  const email=emailField.value.trim()
+  const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/'+(verify?'verify':'subscribe'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(verify?{email,code:pin.value.trim(),...measurement()}:{email}),signal:AbortSignal.timeout(20000)})
+  if(response.status===429){statusLine.textContent='Too many requests. Wait a minute or try again in 10 minutes.';return}
+  if(response.status===422){statusLine.textContent='Invalid or expired code. Check the latest email or request a new code.';return}
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  if(!verify&&data.pending){
+   stage(true)
+   statusLine.textContent='Enter the 6-digit code sent to '+email+'. It expires in 10 minutes. Check spam too.'
+   return
+  }
+  if(!verify||!data.ok)throw Error()
+  if(data.event)track('Lead',{},data.event)
+  stage(false)
+  signup.reset()
+  statusLine.textContent='Email verified. You’re on the list!'
+  refreshCount()
+ }catch{statusLine.textContent=verify?'Could not confirm. Please try again.':'Could not send a code. Check your address and try again.'}
+ finally{busy=false;submit.disabled=change.disabled=false}
 }
 </script></html>

@@ -187,13 +187,13 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <dialog id="policy" aria-labelledby="policyTitle">
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
-<p>PayPal handles payments. We use your email, shipping details and order information to fulfill purchases, send receipts and provide support through Cloudflare and Alibaba Mail. GitHub Pages hosts this store.</p><p>With your permission, we use Meta Pixel and the Conversions API to measure orders. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, checkout starts and orders. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
-<p>We keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
-<p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
+<p>PayPal handles payments. We use your email, shipping details and order information to fulfill purchases, send receipts and provide support through Cloudflare and Alibaba Mail. GitHub Pages hosts this store.</p><p>With your permission, we use Meta Pixel to measure orders. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, checkout starts and orders. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
+<p>For earlier waitlist subscribers, we keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
+<p>To request access, correction, deletion or a review of a decision, contact us from your order email. We may verify your identity. We honor Global Privacy Control and offer the same checkout without ad tracking.</p>
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
 </div>
 <div id="choices" hidden>
-<p>We count page loads, friend referrals and checkout steps in aggregate without saving contact details in these counts. With permission we also measure share button clicks, copies and share actions. Shared links contain only a generic referral label. We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and orders. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
+<p>We count page loads, image load times and friend referrals in aggregate without saving contact details in these counts. With permission we also measure share button clicks, copies and share actions. Shared links contain only a generic referral label. We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and orders. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
 <p>You can refuse or change your choice without losing access. Turning tracking off stops future site events, but cannot recall events already shared. Global Privacy Control overrides approval.</p>
 <p id="currentChoice"></p><button data-consent="no">Decline</button> <button data-consent="yes">Allow measurement</button>
 </div>
@@ -214,10 +214,20 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <button data-doc="choices">Details</button><button data-consent="no">Decline</button><button data-consent="yes">Allow</button></div>
 <dialog id="gallery"><img alt=""><button aria-label="Close">×</button></dialog>
 <script>
+const paidId=location.hash.match(/^#paid=([a-f0-9-]{36})$/)?.[1]
+if(paidId)history.replaceState(null,'',location.pathname)
 function visit(){
  if(document.hidden)return
  document.removeEventListener('visibilitychange',visit)
- fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?visit='+trafficSource(),{keepalive:true,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+ const source=trafficSource()
+ function metric(stage){
+ fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?visit='+source+'&stage='+stage,{keepalive:true,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+ }
+ metric('Visit')
+ const hero=document.querySelector('#collection img')
+ const finish=()=>metric(!hero.naturalWidth?'HeroError':performance.now()<2500?'HeroFast':performance.now()<5000?'HeroMedium':'HeroSlow')
+ if(hero.complete)finish()
+ else{hero.addEventListener('load',finish,{once:true});hero.addEventListener('error',finish,{once:true})}
 }
 document.addEventListener('visibilitychange',visit)
 visit()
@@ -289,7 +299,7 @@ function trafficSource(){
 function record(name,id){
  if(!allowed())return
  try{
- const data={...measurement(),name,id,source:trafficSource()}
+ const data={consent:true,name,id,source:trafficSource()}
  fetch(apiBase+'measure',{method:'POST',body:JSON.stringify(data),keepalive:true,referrerPolicy:'no-referrer',credentials:'omit'}).catch(()=>{})
  }catch{}
 }
@@ -336,19 +346,6 @@ if(live&&gpc())clearAds()
 startPixel()
 document.querySelector('a[href="#notify"]').addEventListener('click',()=>track('ShopClick'))
 document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
-function measurement(){
- if(!allowed())return {}
- const fields={consent:true}
- const click=new URLSearchParams(location.search).get('fbclid')
- if(click&&/^[a-zA-Z0-9_-]{1,260}$/.test(click))fields.fbc='fb.1.'+Math.floor(performance.timeOrigin)+'.'+click
- try{
-  for(const k of ['fbp','fbc']){
-   const value=document.cookie.split(/; */).find(c=>c.startsWith('_'+k+'='))?.slice(5)
-   if(!fields[k]&&value&&value.length<=310)fields[k]=value
-  }
- }catch{}
- return fields
-}
 const shopAPI='https://ticup-checkout-7eda6260.ticupstudio-usa.workers.dev'
 const pay=document.querySelector('#boxPay'),note=document.querySelector('#boxNote'),skip=document.querySelector('#exclude')
 for(const [i,label] of [...document.querySelectorAll('figcaption')].entries())skip.add(new Option('Skip '+label.childNodes[1].textContent,String(i+1)))
@@ -378,9 +375,7 @@ pay.onclick=async()=>{
  }catch{note.textContent='Could not start checkout. Reload to check availability or contact hello@ticupstudio.com.'}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted){buying=false;skip.disabled=false;stock()}})
-const paidId=location.hash.match(/^#paid=([a-f0-9-]{36})$/)?.[1]
 if(paidId){
- history.replaceState(null,'',location.pathname)
  pay.hidden=skip.parentElement.hidden=true
  note.textContent='Thank you! Check your PayPal confirmation email for payment details.'
  note.scrollIntoView()

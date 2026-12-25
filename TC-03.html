@@ -69,6 +69,25 @@ main .tour,main .route,main #sips,main .checkout{background:#f4e6ce!important}
 main .metal,.pill{background:#654328}.cover .pill,#buy{background:#f4e6ce;color:#654328}
 main .more,main .care,main .specs{background:#fffaf4!important}
 @media(max-width:740px){main section.cover{grid-template-columns:1fr;padding:18px 7vw 36px;min-height:0}.cover aside{grid-column:1;max-width:400px;margin:auto}.cover h1{font-size:15vw}.cover h1 br{display:none}.cover h1 i:before{content:' '}.cover h1{line-height:1}.cover p{display:none}.cover div{width:100%}}
+/*reading*/:root{--paper:#f4e6ce;--accent:#654328}main section:not(.cover)::before{content:none}
+main section.letter,main section.specs,main section.more,main section.care,main section.route{background:#fffefa!important}
+main section.tour,main section.checkout,main #sips{background:color-mix(in srgb,var(--paper) 34%,white)!important}
+main section:not(.cover):not(.metal){color:#17353d!important}
+main section:not(.cover):not(.metal) h2,main section:not(.cover):not(.metal) h2 i,#care i,#care svg{color:var(--accent)}
+main h2{line-height:1.05;letter-spacing:-.042em}
+main small,.sipnav span{font-size:13px;letter-spacing:.095em}
+main p,.tips p,.tour span,#why p,#why .note,#care .label{line-height:1.65;letter-spacing:normal}
+#why a,.specs table,#care .label{font-size:16px}
+#why a,#why h2{color:white}
+#care .label{background:#edf3f3;color:#153b43;padding:16px 20px}
+.tips article{border-color:#153b4333}
+.prints figure,.prints figure:nth-child(even){transform:none;margin:0;background:#fff;box-shadow:0 3px 14px #132a3910;border-radius:14px}
+.prints{gap:16px}
+.prints figcaption{font:16px/1.5 Arial}
+.prints small{font:700 13px/1.5 Arial;display:inline-block;margin:6px 0;letter-spacing:.025em}
+main .rail b{line-height:1.4;margin:6px 0}
+main .cover p{color:white}
+@media(max-width:740px){.prints{gap:8px}.prints figcaption{font-size:15px;padding:6px}.prints small{font-size:12px}.specs table{font-size:15px}.specs th,.specs td{overflow-wrap:anywhere}.letter h2{font-size:clamp(34px,10vw,46px)}.stamp{display:none}.tips{gap:22px}.cover small{font-size:12px}}
 </style>
 <header><a href="/"><img src="favicon.svg" alt="">TiCup Studio</a><nav><a href="/">All cups</a><a href="#why">Metal guide</a><a href="#details">Details</a><a href="#specs">Specs</a><a href="#care">Care</a></nav></header>
 <main><section class="cover"><aside role="img" aria-label="Vanilla Purr — Secondhand shelves" style="background:url(TC-03-story.webp) 0.6% 0.6%/305% 305%"></aside><div><small>The reading room　/　TC-03</small><h1>Vanilla<br><i>Purr</i></h1><p>One more chapter.</p><a class="pill" href="#order">Shop the cup · $139<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></section>

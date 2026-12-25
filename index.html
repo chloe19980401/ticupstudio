@@ -124,13 +124,16 @@ try{
  history.replaceState(null,'',location.pathname)
  }
 }catch{}
-if(location.hash==='#cart-cocoa'){
+const detailMatch=location.hash.match(/^#cart-(TC-0[2-8])$/)
+if(location.hash==='#cart-cocoa'||detailMatch){
+ const sku=detailMatch?detailMatch[1]:'TC-01'
+ const key=detailMatch?'qty-'+sku:'cocoaQty'
  history.replaceState(null,'',location.pathname)
- const qty=Number(sessionStorage.getItem('cocoaQty'))
- sessionStorage.removeItem('cocoaQty')
+ const qty=Number(sessionStorage.getItem(key))
+ sessionStorage.removeItem(key)
  if(Number.isInteger(qty)&&qty>=1&&qty<=5){
- const total=(cart['TC-01']||0)+qty
- if(total<=5)cart['TC-01']=total
+ const total=(cart[sku]||0)+qty
+ if(total<=5)cart[sku]=total
  openCart()
  if(total>5)$('#note').textContent='Maximum 5 per design. Adjust your cart to continue.'
  }

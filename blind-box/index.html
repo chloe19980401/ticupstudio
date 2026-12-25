@@ -1,4 +1,4 @@
-<!doctype html><html lang=en-US><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><link rel="icon" href="/blind-box/mark.svg"><meta name="ticup-live" content="1"><title>Titanium Cup Blind Box | TiCup Studio</title>
+<!doctype html><html lang=en-US><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><link rel="icon" href="/blind-box/mark.svg"><meta name="ticup-live" content="1"><link rel="preconnect" href="https://ticup-checkout-7eda6260.ticupstudio-usa.workers.dev" crossorigin><link rel="preload" as="image" href="/blind-box/TC-soft1-800.webp" type="image/webp" fetchpriority="high"><title>Titanium Cup Blind Box | TiCup Studio</title>
 <style>
 body{margin:auto;width:94%;max-width:1360px;background:#faf6ff;color:#281649;font:16px/1.5 ui-rounded,"Arial Rounded MT Bold",sans-serif;text-align:center}
 header,header div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
@@ -129,8 +129,8 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 .friend svg{vertical-align:middle;margin-right:6px}
 #shareURL{max-width:90%;width:350px}
 #shareFeedback:empty{display:none}
-</style>
-<header><div><a href="/" aria-label="TiCup Studio home" style="display:flex;align-items:center;gap:inherit;color:inherit;background:transparent;padding:0;font:inherit"><img width=32 src="/blind-box/mark.svg" alt="">TiCup Studio</a></div><div class="notify-link"><span>100 boxes</span><a href="#notify">Notify Me <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#fffaff"/><path d="M3 6l9 7 9-7"/><path d="M12 17C10 15.5 6.8 13.3 6.8 10.9C6.8 8 10.3 7.2 12 9.5C13.7 7.2 17.2 8 17.2 10.9C17.2 13.3 14 15.5 12 17Z" fill="#e9518d" stroke="#fffaff" stroke-width="1"/></svg></a></div></header>
+#exclude,#boxPay{display:block;margin:10px auto;width:min(100%,360px);font:inherit;min-height:52px;border:1px solid #796784;border-radius:16px;padding:10px;color:#301740;background:white}#boxPay{background:#ffc439;font-weight:800;color:#062f68;border:0;cursor:pointer}#boxPay:disabled{opacity:.65}#boxPay[hidden]{display:none}</style>
+<header><div><a href="/" aria-label="TiCup Studio home" style="display:flex;align-items:center;gap:inherit;color:inherit;background:transparent;padding:0;font:inherit"><img width=32 src="/blind-box/mark.svg" alt="">TiCup Studio</a></div><div class="notify-link"><span>100 boxes</span><a href="#notify">Shop now</a></div></header>
 <section>
 <svg width="0" height="0" style="position:absolute"><filter id="fuzz" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".42" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <i></i><i></i><i></i><i></i>
@@ -144,7 +144,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <text x="61" y="132" font-size="61" font-weight="1000" text-anchor="middle" fill="#67265e">?</text>
 <path fill="#fff5ae" d="M75 40Q78 61 96 62Q78 65 75 83Q72 65 54 62Q72 60 75 40M125 32L129 44 140 47 129 50 125 62 121 50 110 47 121 44Z"/></svg></button>
 <div class="offer"><div>$79.99 USD<span>Tax included</span></div><div>99%+ Titanium<span>Cup body</span></div></div>
-<div id="interest" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21 4 13C-3 6 6-1 12 6 18-1 27 6 20 13Z"/></svg><span><strong id="total">39</strong> people on the waitlist</span></div>
+<p id="interest">Christmas edition · 100 boxes · Free U.S. shipping</p>
 <article id="collection"><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-soft1-800.webp"><img width="800" style="aspect-ratio:3/2;height:auto" fetchpriority="high" src="/blind-box/TC-soft1.jpg" alt="Leopard hearts, beach stickers, cream cat sleeve and purple hearts"></picture><picture class="cupPhoto"><source type="image/webp" srcset="/blind-box/TC-soft2-800.webp"><img width="800" style="aspect-ratio:3/2;height:auto" fetchpriority="high" src="/blind-box/TC-soft2.jpg" alt="Blue blossoms, happy pink cloud, golden sparkle and silver stars"></picture></article>
 </section>
 <div class="rules" aria-label="How it works"><ol>
@@ -167,13 +167,12 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <aside id="notify" class="buy" aria-labelledby="buy-title">
 <h2 id="buy-title">First drop: just 100 boxes</h2>
 <p><strong>$79.99 USD per box · Tax included</strong><br>Ships 15 days after you order. Allow another 7–10 days for U.S. delivery.<br><strong>All blind box sales are final.</strong> <button class="inline-policy" data-doc="shipping">Shipping &amp; Returns</button></p>
-<p>Enter the 6-digit code we email you to join. Get a welcome email from Titi and a reminder when sales open. Signing up doesn’t reserve a box.</p>
-<p style="font-size:14px">After verification, you’ll receive two promotional emails. <button class="inline-policy" data-doc="privacy">Privacy Policy</button></p>
-<form id="signup"><input required type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Your email address"><input name="code" required disabled hidden type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-label="6-digit email code" placeholder="6-digit code"><button type="submit">Send Code</button><button type="button" hidden id="change">Change email</button><button type="button" hidden id="resend">Resend code</button></form>
-<p class="status" role="status">Verify your email to join. Unsubscribe anytime.</p><div class="friend"><button type="button" id="shareFriend"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share with a friend</button><button type="button" id="copyLink">Copy link</button></div>
+<label>Optional · Exclude one design<select id="exclude"><option value="0">Surprise me · All 8 designs</option></select></label>
+<button id="boxPay" disabled>Pay with PayPal · $79.99</button>
+<p id="boxNote" role="status">Checking availability…</p><div class="friend"><button type="button" id="shareFriend"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share with a friend</button><button type="button" id="copyLink">Copy link</button></div>
 <input hidden readonly aria-label="Share link" id="shareURL"><div role="status" id="shareFeedback"></div>
 <details><summary>Order details</summary>
-<ol><li>When sales open, select a TiCup Blind Box.</li>
+<ol><li>Each checkout includes one blind box.</li>
 <li>Keep all eight designs or skip one before checkout.</li>
 <li>Enter your shipping address and complete payment. Expect delivery about 22–25 days after you order, including 7–10 days in transit.</li></ol>
 </details>
@@ -188,56 +187,40 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <dialog id="policy" aria-labelledby="policyTitle">
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
-<p>TiCup Studio operates this US launch list. We use your email address to send a verification code, then a welcome message and a launch alert. We store it with your signup date, a random unsubscribe code and delivery status. We use GitHub Pages, Cloudflare Workers, Cloudflare D1 and Alibaba Mail to run this service. Our server receives your IP address and browser details to deliver the site.</p>
-<p>With your permission, we use Meta Pixel and the Conversions API to measure new signups. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, reminder clicks and new signups. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
+<p>PayPal handles payments. We use your email, shipping details and order information to fulfill purchases, send receipts and provide support through Cloudflare and Alibaba Mail. GitHub Pages hosts this store.</p><p>With your permission, we use Meta Pixel and the Conversions API to measure orders. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, checkout starts and orders. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
 <p>We keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
 <p>To request access, correction, deletion or a review of a decision, contact us from your signup address. We may verify your identity. We honor Global Privacy Control and offer the same signup without tracking. This list is for adults.</p>
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
 </div>
 <div id="choices" hidden>
-<p>We count page loads, friend referrals and signup steps in aggregate without saving contact details in these counts. With permission we also measure share button clicks, copies and share actions. Shared links contain only a generic referral label. We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and new signups. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
+<p>We count page loads, friend referrals and checkout steps in aggregate without saving contact details in these counts. With permission we also measure share button clicks, copies and share actions. Shared links contain only a generic referral label. We store your privacy choice in this browser. Optional Meta advertising cookies (_fbp and _fbc) help connect ad clicks to visits and orders. We read campaign details from the current link only with your permission. Meta may use the data to measure and personalize ads.</p>
 <p>You can refuse or change your choice without losing access. Turning tracking off stops future site events, but cannot recall events already shared. Global Privacy Control overrides approval.</p>
 <p id="currentChoice"></p><button data-consent="no">Decline</button> <button data-consent="yes">Allow measurement</button>
 </div>
 <div id="terms" hidden>
-<p>This site previews the first US release of 100 boxes. Joining the list is free. It does not place an order, reserve inventory or guarantee availability.</p>
-<p>The planned price is $79.99 USD per box, tax included. Each box contains one cup. Keep all eight designs for a 1 in 8 chance of each, or exclude one for a 1 in 7 chance of each remaining design. Browsing a design does not select it. No payment or draw happens on this site.</p>
-<p>These rules apply to the preview. Check final availability, specifications, charges and sale terms before placing a future order. Nothing here limits rights provided by applicable law.</p>
+<p>The Christmas release is limited to 100 boxes. Your box is secured only once payment is confirmed.</p><p>The price is $79.99 USD per box, tax included. Each box contains one cup. Keep all eight designs for a 1 in 8 chance of each, or exclude one for a 1 in 7 chance of each remaining design. Browsing a design does not select it. Your design is randomly assigned by our system. PayPal checkout requires a U.S. delivery address.</p><p>Nothing here limits rights provided by applicable law.</p>
 </div>
 <div id="shipping" hidden>
 <p><strong>All blind box sales are final.</strong> We do not accept returns, exchanges or refunds for a change of mind or because you prefer a different design. This applies even if the box is unopened.</p>
-<p><strong>Shipping.</strong> We’re currently accepting email signups only. Once sales open, we plan to ship 15 days after you order. U.S. transit takes an estimated 7–10 days after dispatch, for a total of about 22–25 days from order to delivery. Shipping charges will be shown before purchase.</p>
+<p><strong>Shipping.</strong> We ship 15 days after you order. U.S. transit takes an estimated 7–10 days after dispatch, for a total of about 22–25 days from order to delivery. U.S. shipping is free.</p>
 <p>If we cannot ship on time, we’ll offer a revised shipping date and the option to cancel for a refund.</p>
 <p><strong>Problems with your order?</strong> If your cup arrives damaged or defective, your order is missing, or you receive a design you excluded, email us with your order number. The final-sale policy does not limit your rights under applicable law.</p>
 </div>
 <div id="mail" hidden>
-<p>Confirming your email requests two marketing messages from TiCup Studio about the first drop. We send a welcome email when you join and a reminder when sales open. Signing up twice with the same address will not create another active subscription.</p>
-<p>To leave the list, follow the unsubscribe link in either email and confirm. We remove the subscription immediately. You can also contact us by email. No account or fee is required.</p>
-</div>
+<p>We send order updates to your PayPal email. Buying a box does not sign you up for marketing.</p></div>
 <p>TiCup Studio · 98 Cuttermill Road, Suite 466 S, Great Neck, NY 11021, USA · <a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a></p>
 </dialog>
-<div id="adNotice" hidden>May we use Meta cookies to measure ads? You can sign up either way.
+<div id="adNotice" hidden>May we use Meta cookies to measure ads? You can order either way.
 <button data-doc="choices">Details</button><button data-consent="no">Decline</button><button data-consent="yes">Allow</button></div>
 <dialog id="gallery"><img alt=""><button aria-label="Close">×</button></dialog>
 <script>
-let initialVisit=true
-async function refreshCount(){
- if(document.hidden||location.protocol==='file:')return
- try{
- const first=initialVisit
- initialVisit=false
- const r=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?'+(first?'visit='+trafficSource()+'&':'')+'t='+Math.floor(Date.now()/30000),{cache:'no-store',referrerPolicy:'no-referrer'})
- if(!r.ok)return
- const {count}=await r.json()
- if(Number.isSafeInteger(count)&&count>=0){
- const total=document.getElementById('total')
- if(total.textContent!==String(count))total.textContent=String(count)
- }
- }catch{}
+function visit(){
+ if(document.hidden)return
+ document.removeEventListener('visibilitychange',visit)
+ fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/count?visit='+trafficSource(),{keepalive:true,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
 }
-refreshCount()
-setInterval(refreshCount,30000)
-document.addEventListener('visibilitychange',refreshCount)
+document.addEventListener('visibilitychange',visit)
+visit()
 const modal=document.querySelector('#gallery')
 for(const card of document.querySelectorAll('figure')){
 card.tabIndex=0
@@ -314,13 +297,13 @@ function shareMetric(name){
  if(!allowed())return
  try{
  const id=crypto.randomUUID()
- track(name,{},id)
+ if(!name.startsWith('Pixel'))track(name,{},id)
  record(name,id)
  }catch{}
 }
 function track(name,params={},id){
  if(!allowed()||!window.fbq)return
- try{window.fbq(['NotifyClick','EmailRequestClick','ShareClick','ShareCopy','ShareReturn'].includes(name)?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
+ try{window.fbq(['ShopClick','EmailRequestClick','ShareClick','ShareCopy','ShareReturn'].includes(name)?'trackCustom':'track',name,params,id?{eventID:id}:{})}catch{}
 }
 function startPixel(){
  if(!allowed()||window.fbq)return
@@ -328,6 +311,8 @@ function startPixel(){
  q.queue=[];q.push=q;q.version='2.0';q.loaded=true
  q('set','autoConfig',false,pixel);q('init',pixel)
  const script=document.createElement('script')
+ script.onload=()=>shareMetric('PixelLoaded')
+ script.onerror=()=>shareMetric('PixelFailed')
  script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js'
  document.head.append(script)
  const pageID=crypto.randomUUID()
@@ -349,68 +334,61 @@ document.querySelectorAll('[data-consent]').forEach(btn=>btn.onclick=()=>{
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='yes'){choice='no';clearAds();if(window.fbq)location.reload()}})
 if(live&&gpc())clearAds()
 startPixel()
-document.querySelector('header a').addEventListener('click',()=>track('NotifyClick'))
+document.querySelector('a[href="#notify"]').addEventListener('click',()=>track('ShopClick'))
 document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
 function measurement(){
  if(!allowed())return {}
  const fields={consent:true}
+ const click=new URLSearchParams(location.search).get('fbclid')
+ if(click&&/^[a-zA-Z0-9_-]{1,260}$/.test(click))fields.fbc='fb.1.'+Math.floor(performance.timeOrigin)+'.'+click
  try{
   for(const k of ['fbp','fbc']){
    const value=document.cookie.split(/; */).find(c=>c.startsWith('_'+k+'='))?.slice(5)
-   if(value&&value.length<=310)fields[k]=value
+   if(!fields[k]&&value&&value.length<=310)fields[k]=value
   }
  }catch{}
  return fields
 }
-const signup=document.querySelector('#signup'),statusLine=document.querySelector('.buy .status')
-const emailField=signup.elements.email, pin=signup.elements.code, submit=signup.querySelector('[type=submit]'), resend=signup.querySelector('#resend'), change=signup.querySelector('#change')
-let busy=false,cooldown
-function stage(confirming){
- clearInterval(cooldown)
- emailField.readOnly=confirming
- pin.hidden=resend.hidden=change.hidden=pin.disabled=!confirming
- pin.value=''
- submit.textContent=confirming?'Confirm & Join':'Send Code'
- if(confirming){
-  pin.focus()
-  let seconds=60
-  resend.disabled=true
-  resend.textContent='Resend in 60s'
-  cooldown=setInterval(()=>{
-   resend.textContent=--seconds?'Resend in '+seconds+'s':'Resend code'
-   if(!seconds){clearInterval(cooldown);resend.disabled=false}
-  },1000)
- }
-}
-change.onclick=()=>{if(!busy){stage(false);emailField.focus();statusLine.textContent='Check your email address, then request a new code.'}}
-resend.onclick=()=>requestSignup(false)
-signup.onsubmit=e=>{e.preventDefault();return requestSignup(!pin.disabled)}
-async function requestSignup(verify){
- if(busy)return
- busy=true
- submit.disabled=change.disabled=true
- statusLine.textContent=verify?'Checking code…':'Sending code…'
+const shopAPI='https://ticup-checkout-7eda6260.ticupstudio-usa.workers.dev'
+const pay=document.querySelector('#boxPay'),note=document.querySelector('#boxNote'),skip=document.querySelector('#exclude')
+for(const [i,label] of [...document.querySelectorAll('figcaption')].entries())skip.add(new Option('Skip '+label.childNodes[1].textContent,String(i+1)))
+let buying=false
+async function stock(){
+ if(buying)return
  try{
-  const email=emailField.value.trim()
-  const response=await fetch('https://ticup-launch-us-7eda6260.ticupstudio-usa.workers.dev/'+(verify?'verify':'subscribe'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,source:trafficSource(),...(verify?{code:pin.value.trim(),...measurement()}:{})}),signal:AbortSignal.timeout(20000)})
-  if(response.status===429){statusLine.textContent='Too many requests. Wait a minute or try again in 10 minutes.';return}
-  if(response.status===422){statusLine.textContent='Invalid or expired code. Check the latest email or request a new code.';return}
-  if(!response.ok)throw Error()
-  const data=await response.json()
-  if(!verify&&data.pending){
-   stage(true)
-   statusLine.textContent='Enter the 6-digit code sent to '+email+'. It expires in 10 minutes. Check spam too.'
-   return
-  }
-  if(!verify||!data.ok)throw Error()
-  if(data.event)track('Lead',{},data.event)
-  stage(false)
-  signup.reset()
-  statusLine.textContent='Email verified. You’re on the list!'
-  refreshCount()
- }catch{statusLine.textContent=verify?'Could not confirm. Please try again.':'Could not send a code. Check your address and try again.'}
- finally{busy=false;submit.disabled=change.disabled=false}
+ const r=await fetch(shopAPI+'/box',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ const info=await r.json()
+ if(buying)return
+ if(!r.ok||!info.available)throw Error(info.remaining===0?'Sold out':'Unavailable')
+ pay.disabled=false
+ note.textContent='One box per checkout · Free U.S. shipping'
+ }catch(e){pay.disabled=true;note.textContent=e.message==='Sold out'?'Sold out':'Checkout unavailable. Please reload or contact hello@ticupstudio.com.'}
 }
+pay.onclick=async()=>{
+ if(buying||pay.disabled)return
+ buying=true;pay.disabled=skip.disabled=true;note.textContent='Opening PayPal…'
+ try{
+ const r=await fetch(shopAPI+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blind:true,skip:Number(skip.value)})})
+ if(!r.ok)throw Error()
+ const {url,id}=await r.json()
+ if(new URL(url).origin!=='https://www.paypal.com')throw Error()
+ try{sessionStorage.setItem('boxOrder',id)}catch{}
+ track('InitiateCheckout',{currency:'USD',value:79.99},id+'-checkout')
+ location.assign(url)
+ }catch{note.textContent='Could not start checkout. Reload to check availability or contact hello@ticupstudio.com.'}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted){buying=false;skip.disabled=false;stock()}})
+const paidId=location.hash.match(/^#paid=([a-f0-9-]{36})$/)?.[1]
+if(paidId){
+ history.replaceState(null,'',location.pathname)
+ pay.hidden=skip.parentElement.hidden=true
+ note.textContent='Thank you! Check your PayPal confirmation email for payment details.'
+ note.scrollIntoView()
+ try{if(sessionStorage.getItem('boxOrder')===paidId){
+ sessionStorage.removeItem('boxOrder')
+ track('Purchase',{currency:'USD',value:79.99},paidId)
+ }}catch{}
+}else stock()
 const shareLink='https://ticupstudio.com/blind-box/?ref=friend'
 const feedback=document.querySelector('#shareFeedback'),manual=document.querySelector('#shareURL')
 async function copyLink(){

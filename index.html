@@ -33,7 +33,7 @@ section h1{font-size:5.8cqw;margin:1cqw 0}section p{font-size:1.26cqw;margin-bot
 .site-links{display:flex;gap:28px}@media(max-width:580px){body>nav{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0}.site-links{grid-area:2/1/3/3;justify-content:center;border-top:1px solid #42253420}.site-links a.story-link{display:inline-flex!important}#cart{grid-area:1/2}}</style><style>nav a.story-link{display:inline-flex!important;align-items:center;min-height:44px;padding:0;font:600 15px Arial;color:#402835;white-space:nowrap;text-decoration:none}nav a.story-link:hover{text-decoration:underline;text-underline-offset:5px}@media(max-width:740px){header nav,body>nav{gap:12px}header:has(.story-link){gap:8px;padding-inline:4vw}nav a.story-link{font-size:14px}header nav a{white-space:nowrap}}@media(max-width:380px){body>nav>span img,header:has(.story-link)>a img{display:none}header:has(.story-link)>a:first-child{font-size:16px}body>nav{gap:5px}body>nav #cart{padding:6px;font-size:13px}}</style>
 <style id="pinned-nav">html{scroll-padding-top:var(--nav-height,90px)}body>nav{position:sticky;top:0;z-index:24;background:inherit;background-color:#fffcfa;background-image:none;box-shadow:0 1px 0 #30203812}body>nav{box-shadow:0 0 0 100vmax #fffcfa;clip-path:inset(0 -100vmax)}</style><nav><span><img src="favicon.svg" width="34" style="vertical-align:middle" alt=""> TiCup Studio</span><div class="site-links"><a class="story-link" href="/#shop">All Cups</a><a class="story-link" href="/our-story.html">Our Story</a></div><button id="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 018 0v4"/></svg> Cart　<span id="count">0</span></button></nav><script>(()=>{const bar=document.querySelector('body>nav');function size(){document.documentElement.style.setProperty('--nav-height',bar.offsetHeight+8+'px')}size();new ResizeObserver(size).observe(bar)})()</script>
 <section><small>✳　TICUP STUDIO HOLIDAY EDIT</small><h1>Christmas<br><i>Blind Box</i></h1><p>One surprise titanium cup. Eight designs.<br>Tax included.</p><a href="https://ticupstudio.com/blind-box/">Explore the blind box<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:10px"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><span class="art" role="img" aria-label="Titi and a $79.99 Christmas blind box"><span class="foil">$79.99</span></span></section>
-<header id="shop"><h2>Pick your favorite</h2><p id="status">USD · U.S. delivery</p></header><main></main><footer><a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a><br><br>Prefer a surprise? <a href="https://ticupstudio.com/blind-box/">Explore the blind box<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:10px"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+<header id="shop"><h2>Pick your favorite</h2><p id="status">USD · U.S. delivery</p></header><main></main><footer><a href="mailto:hello@ticupstudio.com">hello@ticupstudio.com</a><br><br>Prefer a surprise? <a href="https://ticupstudio.com/blind-box/">Explore the blind box<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:10px"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><br><br><a id="ad-choices" href="/blind-box/#ad-choices">Privacy &amp; ad choices</a></footer>
 <dialog aria-labelledby="title"><header><h2 id="title">Your cart</h2><button id="close" aria-label="Close">×</button></header><div id="lines"></div><header><strong>Total · USD</strong><strong id="total" aria-live="polite"></strong></header><button id="pay" disabled>Check out with PayPal</button><p id="note" role="status"></p><button id="more">Continue shopping</button></dialog>
 <script type=module >
 export const products=['Cocoa Crush','Ocean Postcard','Vanilla Purr','Velvet Valentine','Petal Tide','Bubblegum Cloud','Honey Frost','Silver Wish'].map((name,i)=>({name,sku:'TC-0'+(i+1),image:'fast-cup'+i+'.webp',price:[129,129,139,129,129,129,149,129][i]*100,detail:['Leopard print & hearts','Beach stickers','Cream cat sleeve','Violet hearts','Blue blossoms','Pink character & strap','Golden sparkle & straw','Silver stars'][i]}))
@@ -54,6 +54,28 @@ export function basket(items){
 
 const endpoint='https://ticup-checkout-7eda6260.ticupstudio-usa.workers.dev'
 const $=s=>document.querySelector(s),bag=$('dialog'),money=n=>'$'+(n/100).toFixed(2)
+// Share the site's explicit opt-in. Never start a Pixel on an order fragment.
+function shopEvent(name,cents,id){
+ try{
+  if(location.origin!=='https://ticupstudio.com'||location.hash.startsWith('#paid=')||navigator.globalPrivacyControl||localStorage.getItem('ticup-ad-choice')!=='yes')return
+  if(!window.fbq){
+   const q=window.fbq=window._fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)}
+   q.queue=[];q.push=q;q.loaded=true;q.version='2.0'
+   q('set','autoConfig',false,'1901489374542860')
+   q('init','1901489374542860')
+   const script=document.createElement('script')
+   script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js'
+   document.head.append(script)
+   q('track','PageView')
+  }
+  if(name&&Number.isSafeInteger(cents)&&cents>0)window.fbq('track',name,{value:cents/100,currency:'USD'},id?{eventID:id}:{})
+  return true
+ }catch{}
+}
+window.addEventListener('storage',e=>{
+ if((!e.key||e.key==='ticup-ad-choice')&&e.newValue!=='yes'&&window.fbq)window.fbq('consent','revoke')
+})
+
 let cart={},ready=false,busy=false
 try{const a=basket(JSON.parse(localStorage.ticupBasket));if(a)cart=Object.fromEntries(a.lines.map(p=>[p.sku,p.qty]))}catch{}
 const items=()=>Object.entries(cart).map(([sku,qty])=>({sku,qty}))
@@ -99,7 +121,7 @@ for(const p of products){
  card.querySelector('.add').onclick=()=>{
  if(busy)return
  if((cart[p.sku]||0)+qty>5){openCart();$('#note').textContent='Maximum 5 per design. Adjust your cart to continue.';return}
- cart[p.sku]=(cart[p.sku]||0)+qty;openCart()
+ cart[p.sku]=(cart[p.sku]||0)+qty;openCart();shopEvent('AddToCart',p.price*qty)
  }
 }
 $('#pay').onclick=async()=>{
@@ -110,6 +132,7 @@ $('#pay').onclick=async()=>{
  if(!r.ok)throw Error()
  const {url,id}=await r.json()
  sessionStorage.pendingCup=JSON.stringify({id,items:items()})
+ if(shopEvent('InitiateCheckout',basket(items()).total,id+'-checkout'))await new Promise(done=>setTimeout(done,150))
  location.assign(url)
  }catch{busy=false;render();$('#note').textContent='Please try again later. Your cart is saved.'}
 }
@@ -122,6 +145,7 @@ try{
  if(JSON.stringify(items())===JSON.stringify(pending.items))cart={}
  sessionStorage.removeItem('pendingCup')
  history.replaceState(null,'',location.pathname)
+ shopEvent('Purchase',basket(pending.items)?.total,pending.id)
  }
 }catch{}
 const detailMatch=location.hash.match(/^#cart-(TC-0[2-8])$/)
@@ -133,12 +157,13 @@ if(location.hash==='#cart-cocoa'||detailMatch){
  sessionStorage.removeItem(key)
  if(Number.isInteger(qty)&&qty>=1&&qty<=5){
  const total=(cart[sku]||0)+qty
- if(total<=5)cart[sku]=total
+ if(total<=5){cart[sku]=total;shopEvent('AddToCart',products.find(p=>p.sku===sku).price*qty)}
  openCart()
  if(total>5)$('#note').textContent='Maximum 5 per design. Adjust your cart to continue.'
  }
 }
 render()
+shopEvent()
 if(location.protocol.startsWith('http')&&await fetch(endpoint+'/ready').then(r=>r.json()).catch(()=>false)===true){ready=true;$('#status').textContent='USD · U.S. delivery';render()}
 
 if(paidOrder){$('#status').textContent='Thank you! Order '+paidOrder+' · Check your PayPal email for confirmation.';$('#status').scrollIntoView()}

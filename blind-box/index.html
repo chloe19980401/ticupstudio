@@ -187,7 +187,7 @@ header .notify-link a{display:inline-flex;align-items:center;gap:7px;padding:0 1
 <dialog id="policy" aria-labelledby="policyTitle">
 <button class="exit" aria-label="Close policies">×</button><h2 id="policyTitle"></h2>
 <div id="privacy" hidden>
-<p>PayPal handles payments. We use your email, shipping details and order information to fulfill purchases, send receipts and provide support through Cloudflare and Alibaba Mail. GitHub Pages hosts this store.</p><p>With your permission, we use Meta Pixel to measure orders. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, checkout starts and orders. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
+<p>PayPal handles payments. We use your email, shipping details and order information to fulfill purchases, send receipts and provide support through Cloudflare and Alibaba Mail. GitHub Pages hosts this store.</p><p>With your permission, we use Meta Pixel to measure orders. Meta may receive your page URL, browser and network information, ad and browser identifiers and events for page views, design views, cart additions, checkout starts and orders. We use these to measure and improve ads. We do not include your email in our Meta event fields. We do not sell your address. Ad measurement may count as sharing under some state laws.</p>
 <p>For earlier waitlist subscribers, we keep list records until you unsubscribe or we remove the list after launch. We delete list records within 30 days after the launch alert. To limit abuse, Cloudflare temporarily stores a hashed network identifier. Providers may process information outside the US. See <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta’s privacy policy</a>.</p>
 <p>To request access, correction, deletion or a review of a decision, contact us from your order email. We may verify your identity. We honor Global Privacy Control and offer the same checkout without ad tracking.</p>
 <button data-doc="choices">Your privacy choices · Do not sell or share</button>
@@ -352,7 +352,8 @@ document.querySelectorAll('[data-consent]').forEach(btn=>btn.onclick=()=>{
 })
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='yes'){choice='no';clearAds();if(window.fbq)location.reload()}})
 if(live&&gpc())clearAds()
-startPixel()
+if(location.hash==='#ad-choices')document.querySelector('[data-doc="choices"]').click()
+else startPixel()
 document.querySelector('a[href="#notify"]').addEventListener('click',()=>track('ShopClick'))
 document.querySelectorAll('figure').forEach((el,i)=>el.addEventListener('click',()=>track('ViewContent',{content_name:el.querySelector('figcaption').childNodes[1].textContent})))
 const shopAPI='https://ticup-checkout-7eda6260.ticupstudio-usa.workers.dev'
